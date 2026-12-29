@@ -1,806 +1,1455 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>TaskVana HR &amp; Payroll — Nepal Demo</title>
-<meta name="description" content="Public demo of TaskVana HR & Payroll for Nepal: employees, leave approvals, attendance, SSF/PF/CIT and TDS payroll with payslips. Sample data only." />
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><title>TaskVana HRMS — Nepal Demo</title><meta name="description" content="Nepal-first HRMS demo: employees, attendance, leave, payroll SSF/PF/CIT/TDS, recruitment, performance, expenses, assets, documents and reports. Sample data, stored only in your browser.">
 <style>
-:root{
-  color-scheme:light dark;
-  --bg:#faf7f7;--surface:#fff;--surface2:#f3ecec;--text:#1d1416;--dim:#6f5f63;--border:#e7dbdd;
-  --accent:#c9183c;--on-accent:#fff;--amber:#92400e;--amber-bg:#fef3c7;--green:#047857;--green-bg:#d1fae5;--red-bg:#ffe4e6;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0c0a0b;--surface:#171315;--surface2:#221b1f;--text:#f5f0f1;--dim:#b3a6ac;--border:#2c2328;--accent:#e11d48;--amber:#fbbf24;--amber-bg:#3a2c07;--green:#34d399;--green-bg:#06392a;--red-bg:#3d0a16;}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button,select,input{font:inherit;color:inherit}
-button{min-height:36px;cursor:pointer;border:0;background:none}
-.num{font-variant-numeric:tabular-nums}
-main{max-width:1024px;margin:0 auto;padding:20px 16px 110px}
-.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.logo{background:var(--accent);color:#fff;font-weight:900;letter-spacing:-.02em;border-radius:6px;padding:3px 8px;font-size:15px}
-.brand .mod{font-weight:650;font-size:15px}
-.pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650;white-space:nowrap}
-.pill.amber{background:var(--amber-bg);color:var(--amber)}
-.pill.green{background:var(--green-bg);color:var(--green)}
-.pill.red{background:var(--red-bg);color:var(--accent)}
-.pill.dim{background:var(--surface2);color:var(--dim)}
-.sub{color:var(--dim);font-size:14px;margin:8px 0 0}
-.notice{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:12px;padding:8px 8px 8px 14px;font-size:14px}
-.notice button{padding:0 10px;color:var(--dim)}
-.hero{margin-top:16px;background:var(--surface);border-top:4px solid var(--accent);border-radius:24px;padding:20px}
-.hero .lbl{color:var(--dim);font-size:14px;font-weight:550;margin:0}
-.hero .big{font-size:38px;font-weight:900;letter-spacing:-.02em;margin:4px 0 0}
-.stats{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
-.stat{background:var(--surface2);border-radius:16px;padding:12px 6px;width:100%}
-.stat b{font-size:20px;display:block}
-.stat span{font-size:12px;color:var(--dim)}
-.stat b small{font-size:14px;color:var(--dim);font-weight:600}
-.actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
-.btn{border-radius:12px;padding:9px 16px;font-weight:650;background:var(--surface2)}
-.btn.primary{background:var(--accent);color:var(--on-accent)}
-.btn.green{background:var(--green);color:#fff}
-.btn.small{border-radius:9px;padding:7px 12px;font-size:14px}
-.btn.wide{width:100%;padding:12px}
-@media(min-width:640px){.btn.wide{width:auto}}
-nav.tabs{position:sticky;top:0;z-index:40;margin:16px -16px 0;padding:8px 16px;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px}
-nav.tabs button{border-radius:999px;padding:8px 16px;font-size:14px;font-weight:650;background:var(--surface);color:var(--dim)}
-nav.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-h2{font-size:18px;margin:8px 0}
-section{margin-top:8px}
-.card{background:var(--surface);border-radius:16px;padding:16px}
-ul.rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;font-weight:750;display:flex;align-items:center;justify-content:center}
-.avatar.sm{width:36px;height:36px;font-size:14px}
-.flex{display:flex;gap:12px;align-items:flex-start}
-.grow{flex:1;min-width:0}
-.muted{color:var(--dim);font-size:14px}
-.small{font-size:14px}
-.bold{font-weight:700}
-.right{text-align:right;flex:none}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.input{width:100%;border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:9px 12px;font-size:16px;min-height:40px}
-.toolbar .input{flex:1;min-width:150px;width:auto}
-select.input{width:auto;background:var(--surface)}
-label.f{display:block;font-size:14px;font-weight:550;color:var(--dim);margin-bottom:4px}
-.bar-row{margin-top:12px}
-.bar-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}
-.bar{margin-top:4px;height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(min-width:640px){.grid4{grid-template-columns:repeat(4,1fr)}}
-.tile{background:var(--surface2);border-radius:12px;padding:12px;font-size:14px}
-.tile .muted{margin:0}.tile b{font-size:16px}
-.divider{border-top:1px solid var(--border);margin-top:14px;padding-top:14px}
-.att-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.att-btns button{border-radius:999px;padding:7px 13px;font-size:14px;font-weight:650;background:var(--surface2);color:var(--dim)}
-.att-btns button.on{background:var(--green);color:#fff}
-.att-btns button.on.absent{background:var(--accent)}
-footer{margin-top:40px;border-top:1px solid var(--border);padding-top:16px;color:var(--dim);font-size:14px}
-footer a{color:inherit}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
-.links a{padding:6px 0}
-.sheet-wrap{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+:root{--navy:#0a1f44;--navy2:#12306b;--blue:#1d5fd1;--sky:#e8effc;--bg:#f4f7fc;--surface:#fff;--surface2:#eef2f9;--text:#10203d;--dim:#5b6b85;--border:#dbe4f2;--green:#047857;--greenbg:#d9f2e7;--amber:#92580a;--amberbg:#fdf0d3;--red:#b4232e;--redbg:#fde3e5;--radius:16px}
+html.dark{--bg:#071426;--surface:#0d213f;--surface2:#132c52;--text:#eef4ff;--dim:#a9bad4;--border:#24406d;--sky:#17325e;--greenbg:#0a3d2d;--amberbg:#43300a;--amber:#f5c86b;--redbg:#4a1620;--green:#4ade9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:38px}
+.num{font-variant-numeric:tabular-nums}.muted{color:var(--dim)}.small{font-size:13px}.bold{font-weight:700}
+.layout{display:flex;min-height:100dvh}
+/* Sidebar */
+aside{width:248px;flex:none;background:linear-gradient(180deg,var(--navy),#071634);color:#dbe7ff;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:60;transition:width .2s,transform .2s}
+aside.collapsed{width:70px}aside.collapsed .lbl,aside.collapsed .brand-sub,aside.collapsed .side-foot{display:none}
+.brand{padding:20px 18px 14px}.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;color:#fff;letter-spacing:-.02em}
+.logo-mark{width:36px;height:36px;flex:none;border-radius:10px;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:19px}
+.brand-sub{font-size:12px;color:#9db4dc;margin-top:6px;line-height:1.45}
+nav.side{padding:6px 10px;overflow-y:auto;flex:1}
+nav.side button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 11px;border-radius:10px;color:#c7d7f5;font-weight:600;font-size:14px;margin:2px 0}
+nav.side button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.side button.on{background:#fff;color:var(--navy)}
+nav.side .ic{width:20px;text-align:center;flex:none}
+nav.side .badge{margin-left:auto;background:#f5b83d;color:#231a00;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
+.side-foot{padding:14px 18px;font-size:12px;color:#8fa8d4;border-top:1px solid rgba(255,255,255,.14);line-height:1.5}
+main{flex:1;min-width:0;padding:0 22px 90px;max-width:1240px;margin:0 auto;width:100%}
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);padding:14px 0 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.searchwrap{position:relative;flex:1;min-width:180px;max-width:440px}
+.input{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:11px;padding:9px 12px;font-size:16px;min-height:42px}
+select.input{width:auto}textarea.input{min-height:80px}
+.search-results{position:absolute;top:48px;left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 40px rgba(10,31,68,.22);padding:6px;z-index:70}
+.search-results button{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:9px}
+.search-results button:hover{background:var(--surface2)}
+.iconbtn{width:42px;height:42px;border-radius:11px;background:var(--surface);border:1px solid var(--border);font-size:18px;position:relative;flex:none}
+.iconbtn .dot{position:absolute;top:6px;right:7px;background:var(--red);color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:0 5px;line-height:16px}
+.btn{border-radius:11px;padding:9px 15px;font-weight:650;background:var(--surface2);border:1px solid var(--border)}
+.btn.primary{background:var(--navy2);color:#fff;border-color:var(--navy2)}html.dark .btn.primary{background:var(--blue)}
+.btn.green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.danger{color:var(--red)}.btn.small{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+h1{font-size:27px;letter-spacing:-.02em;margin:10px 0 4px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}
+.page-sub{color:var(--dim);margin:0 0 16px;font-size:14px}
+.pill{display:inline-flex;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.green{background:var(--greenbg);color:var(--green)}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.dim{background:var(--surface2);color:var(--dim)}.pill.blue{background:var(--sky);color:var(--blue)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g2,.g3{grid-template-columns:1fr}main{padding:0 14px 90px}}
+.kpi .k-label{color:var(--dim);font-size:13px;font-weight:600}.kpi .k-val{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi button{text-align:left;padding:0;width:100%}
+.hero{background:linear-gradient(120deg,var(--navy),var(--navy2) 60%,#1d5fd1);color:#fff;border-radius:22px;padding:24px;margin-bottom:16px}
+.hero .lbl{color:#bcd2f7;font-size:14px;font-weight:600;margin:0}.hero .big{font-size:40px;font-weight:900;letter-spacing:-.02em;margin:4px 0}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.hero .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+ul.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy2);color:#fff;font-weight:750;display:flex;align-items:center;justify-content:center}
+.avatar.sm{width:36px;height:36px;font-size:13px}
+.flex{display:flex;gap:12px;align-items:flex-start}.grow{flex:1;min-width:0}.right{text-align:right;flex:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}.toolbar .input{flex:1;min-width:160px;width:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bar-row{margin-top:12px}.bar-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.bar{margin-top:5px;height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}.bar i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--border)}
+td{padding:10px;border-bottom:1px solid var(--border);vertical-align:top}tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+@media(max-width:700px){table.resp thead{display:none}table.resp tr{display:block;padding:10px 0;border-bottom:1px solid var(--border)}table.resp td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 2px}table.resp td::before{content:attr(data-l);color:var(--dim);font-weight:600}}
+label.f{display:block;font-size:13px;font-weight:650;color:var(--dim);margin-bottom:4px}
+form.grid{gap:12px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.cols2{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;min-height:42px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--navy2)}
+.err{color:var(--red);font-size:14px;margin:0}
+.notice{margin:4px 0 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--sky);border:1px solid var(--border);border-radius:13px;padding:10px 10px 10px 15px;font-size:14px}
+.att-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.att-btns button{border-radius:999px;padding:7px 13px;font-size:13px;font-weight:650;background:var(--surface2);color:var(--dim)}
+.att-btns button.on{background:var(--green);color:#fff}.att-btns button.on.absent{background:var(--red)}
+.sheet-wrap{position:fixed;inset:0;z-index:80;background:rgba(4,14,34,.62);display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:640px){.sheet-wrap{align-items:center}}
-.sheet{background:var(--surface);width:100%;max-width:512px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-@media(min-width:640px){.sheet{border-radius:24px}}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.sheet-head h2{margin:0}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(min-width:640px){.sheet{border-radius:22px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.sheet-head h2{margin:0}
 .close{background:var(--surface2);border-radius:999px;padding:0 14px}
-form.grid{display:grid;gap:12px}
-.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:420px){.cols2{grid-template-columns:1fr}}
-.check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550;min-height:40px;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
-.err{color:var(--accent);font-size:14px;margin:0}
-.slip{border:1px solid var(--border);border-radius:16px;padding:16px}
-.slip .dash{border-top:1px dashed var(--border);margin-top:12px;padding-top:10px}
+.slip{border:1px solid var(--border);border-radius:16px;padding:18px;background:#fff;color:#10203d}
+.slip .dash{border-top:1px dashed #c9d6ec;margin-top:12px;padding-top:10px}
 .srow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
-.srow .muted{font-size:14px}
-.netbox{background:var(--red-bg);border-radius:12px;padding:6px 12px;margin-top:10px}
-.linkbtn{color:var(--dim);text-decoration:underline;font-weight:650;font-size:14px;padding:6px 2px}
-.empty{text-align:center;color:var(--dim);margin-top:24px}
-@media print{nav.tabs,.actions,footer .btn{display:none}}
-</style>
-</head>
-<body>
-<main id="app"></main>
-<div id="sheet-root"></div>
-
+.netbox{background:#e8effc;border-radius:11px;padding:6px 12px;margin-top:10px}
+.empty{text-align:center;color:var(--dim);padding:26px 10px}
+.donut{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.donut i{width:88px;height:88px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+pre.doc{white-space:pre-wrap;word-break:break-word;background:var(--surface2);border-radius:13px;padding:16px;font-size:13px;line-height:1.55;overflow-x:auto}
+.chatlog{display:grid;gap:10px;margin-bottom:14px}
+.msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.msg.me{justify-self:end;background:var(--navy2);color:#fff}.msg.bot{justify-self:start;background:var(--surface2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.chips button{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+footer{margin-top:36px;border-top:1px solid var(--border);padding-top:16px;color:var(--dim);font-size:13px;line-height:1.6}
+footer a{color:inherit}
+.hamb{display:none}
+@media(max-width:860px){
+ aside{position:fixed;left:0;top:0;display:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
+ aside.open{display:flex}aside.collapsed{width:248px}aside.collapsed .lbl,aside.collapsed .brand-sub,aside.collapsed .side-foot{display:block}
+ aside.collapsed nav.side button .lbl{display:inline}
+ .hamb{display:block}.scrim{position:fixed;inset:0;background:rgba(4,14,34,.5);z-index:55}
+}
+@media print{aside,.topbar,.no-print,footer{display:none!important}main{padding:0}.card{border:0}}
+</style></head>
+<body><div id="app"></div><div id="sheet-root"></div>
 <script>
 "use strict";
-/* TaskVana HR & Payroll — public Nepal demo.
-   Standalone: sample data lives in memory only, resets on refresh. No server. */
+/* TaskVana HRMS — Nepal demo (development version).
+   Static standalone demo: sample data persists in this browser's localStorage only.
+   No backend, no accounts, no real employee data. Production needs a server build. */
 
-// ---------- BS (Bikram Sambat) conversion, demo table 2080–2086 BS ----------
-// Anchor: 1 Baishakh 2082 BS = 14 Apr 2025 AD.
-var BS_YEARS = {
-  2080:[31,32,31,32,31,30,30,30,29,30,29,30],
-  2081:[31,32,31,32,31,31,30,30,29,30,29,30],
-  2082:[31,31,32,32,31,30,30,30,29,30,29,30],
-  2083:[31,32,31,32,31,30,30,30,29,30,29,30],
-  2084:[31,31,32,32,31,31,30,30,29,30,29,30],
-  2085:[31,32,31,32,31,30,30,30,29,30,29,30],
-  2086:[31,31,32,32,31,30,30,30,29,30,29,30]
-};
-var BS_MONTHS = ["Baishakh","Jestha","Ashadh","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
-function adToBs(iso){
-  var anchor = Date.UTC(2025,3,14);
-  var p = iso.split("-").map(Number);
-  var diff = Math.round((Date.UTC(p[0],p[1]-1,p[2]) - anchor)/86400000);
-  var year = 2082, months, total;
-  while(diff < 0){ year -= 1; diff += (BS_YEARS[year]||BS_YEARS[2083]).reduce(function(a,b){return a+b;},0); }
-  for(;;){
-    months = BS_YEARS[year]||BS_YEARS[2083];
-    total = months.reduce(function(a,b){return a+b;},0);
-    if(diff < total) break;
-    diff -= total; year += 1;
-  }
-  var month = 0;
-  while(diff >= months[month]){ diff -= months[month]; month += 1; }
-  return { year:year, month:month+1, day:diff+1, label:(diff+1)+" "+BS_MONTHS[month]+" "+year+" BS" };
-}
-function todayIso(){ // Nepal time (UTC+5:45)
-  return new Date(Date.now() + (5*60+45)*60000).toISOString().slice(0,10);
-}
-function addDays(iso,n){
-  var p = iso.split("-").map(Number);
-  return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10);
-}
+// ---------- Bikram Sambat ----------
+var BS_YEARS={2080:[31,32,31,32,31,30,30,30,29,30,29,30],2081:[31,32,31,32,31,31,30,30,29,30,29,30],2082:[31,31,32,32,31,30,30,30,29,30,29,30],2083:[31,32,31,32,31,30,30,30,29,30,29,30],2084:[31,31,32,32,31,31,30,30,29,30,29,30],2085:[31,32,31,32,31,30,30,30,29,30,29,30],2086:[31,31,32,32,31,30,30,30,29,30,29,30]};
+var BS_MONTHS=["Baishakh","Jestha","Ashadh","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
+function adToBs(iso){if(!iso)return{label:"—"};var anchor=Date.UTC(2025,3,14),p=iso.split("-").map(Number);
+ var diff=Math.round((Date.UTC(p[0],p[1]-1,p[2])-anchor)/86400000),year=2082;
+ while(diff<0){year--;diff+=(BS_YEARS[year]||BS_YEARS[2083]).reduce(function(a,b){return a+b},0)}
+ for(;;){var m=BS_YEARS[year]||BS_YEARS[2083],t=m.reduce(function(a,b){return a+b},0);if(diff<t)break;diff-=t;year++}
+ var mo=0;while(diff>=m[mo]){diff-=m[mo];mo++}
+ return{year:year,month:mo+1,day:diff+1,label:(diff+1)+" "+BS_MONTHS[mo]+" "+year+" BS"}}
+function bsToAd(year,month,day){var anchor=Date.UTC(2025,3,14),days=0,y=2082;
+ while(y<year){days+=(BS_YEARS[y]||BS_YEARS[2083]).reduce(function(a,b){return a+b},0);y++}
+ while(y>year){y--;days-=(BS_YEARS[y]||BS_YEARS[2083]).reduce(function(a,b){return a+b},0)}
+ var m=BS_YEARS[year]||BS_YEARS[2083];
+ for(var i=0;i<month-1;i++)days+=m[i];
+ return new Date(anchor+(days+day-1)*86400000).toISOString().slice(0,10)}
+function todayIso(){return new Date(Date.now()+(5*60+45)*60000).toISOString().slice(0,10)}
+function addDays(iso,n){var p=iso.split("-").map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]+n)).toISOString().slice(0,10)}
+function daysBetween(a,b){return Math.round((new Date(b+"T00:00:00Z")-new Date(a+"T00:00:00Z"))/86400000)}
+function fiscalYear(iso){var bs=adToBs(iso);var start=bs.month>=4?bs.year:bs.year-1;return start+"/"+String(start+1).slice(2)+" BS (Shrawan–Ashadh)"}
 
-// ---------- Payroll (demo, Nepal) ----------
-// SSF: employee 11% + employer 20% of contribution base (basic, min 60% of pay).
-// PF alternative: 10% + 10% of basic, plus optional CIT %.
-// Income tax FY 2083/84 slabs; 1% first band waived for SSF members.
-function annualTax(taxable, ssfMember){
-  var bands = [[1000000, ssfMember?0:0.01],[500000,0.10],[1000000,0.20],[1500000,0.27],[Infinity,0.29]];
-  var tax = 0, remaining = Math.max(0, taxable);
-  for(var i=0;i<bands.length;i++){
-    var inBand = Math.min(remaining, bands[i][0]);
-    tax += inBand * bands[i][1];
-    remaining -= inBand;
-    if(remaining <= 0) break;
-  }
-  return Math.round(tax);
-}
-function calcLine(emp, s, absentDays){
-  var monthlyGross = emp.basic + emp.allowances;
-  var festival = s.includeFestival ? emp.basic : 0;
-  var gross = monthlyGross + festival;
-  var base = emp.basic, empContrib = 0, erContrib = 0, cit = 0;
-  if(emp.scheme === "ssf"){
-    base = Math.max(emp.basic, Math.round(0.6*monthlyGross));
-    empContrib = Math.round(base * s.ssfEmployeePct/100);
-    erContrib = Math.round(base * s.ssfEmployerPct/100);
-  } else {
-    empContrib = Math.round(emp.basic*0.10);
-    erContrib = Math.round(emp.basic*0.10);
-    cit = Math.round(emp.basic * emp.citPercent/100);
-  }
-  var annualGross = monthlyGross*12 + emp.basic;
-  var assessable = annualGross + erContrib*12;
-  var retirement = (empContrib + erContrib + cit)*12;
-  var deduction = Math.min(retirement, 500000, Math.floor(assessable/3));
-  var taxable = Math.max(0, assessable - deduction);
-  var tax = annualTax(taxable, emp.scheme === "ssf");
-  var tds = Math.round(tax/12);
-  var absentDeduction = Math.round(monthlyGross/30 * absentDays);
-  return {
-    employeeId:emp.id, name:emp.name, department:emp.department, scheme:emp.scheme,
-    basic:emp.basic, allowances:emp.allowances, festival:festival, gross:gross,
-    contributionBase:base, employeeContribution:empContrib, employerContribution:erContrib,
-    cit:cit, absentDays:absentDays, absentDeduction:absentDeduction,
-    annualTaxable:taxable, annualTax:tax, tds:tds,
-    net:gross - empContrib - cit - tds - absentDeduction,
-    employerCost:gross + erContrib
-  };
-}
+// ---------- Payroll engine (Nepal demo) ----------
+function annualTax(taxable,ssfMember,slabs){
+ var bands=slabs&&slabs.length?slabs:[[1000000,1],[500000,10],[1000000,20],[1500000,27],[0,29]];
+ var tax=0,rem=Math.max(0,taxable);
+ for(var i=0;i<bands.length;i++){var width=bands[i][0]||Infinity,rate=bands[i][1];
+  if(i===0&&ssfMember)rate=0;var inBand=Math.min(rem,width);tax+=inBand*rate/100;rem-=inBand;if(rem<=0)break}
+ return Math.round(tax)}
+function calcLine(emp,s,absentDays){
+ var monthlyGross=emp.basic+emp.allowances,festival=s.includeFestival?emp.basic:0,gross=monthlyGross+festival;
+ var base=emp.basic,empC=0,erC=0,cit=0;
+ if(emp.scheme==="ssf"){base=Math.max(emp.basic,Math.round(.6*monthlyGross));
+  empC=Math.round(base*s.ssfEmployeePct/100);erC=Math.round(base*s.ssfEmployerPct/100)}
+ else{empC=Math.round(emp.basic*.10);erC=Math.round(emp.basic*.10);cit=Math.round(emp.basic*(emp.citPercent||0)/100)}
+ var annualGross=monthlyGross*12+emp.basic,assessable=annualGross+erC*12;
+ var retirement=(empC+erC+cit)*12,deduction=Math.min(retirement,500000,Math.floor(assessable/3));
+ var taxable=Math.max(0,assessable-deduction),tax=annualTax(taxable,emp.scheme==="ssf",s.taxSlabs);
+ var tds=Math.round(tax/12),absentDed=Math.round(monthlyGross/30*absentDays);
+ return{employeeId:emp.id,name:emp.name,role:emp.role,department:emp.department,branch:emp.branch,scheme:emp.scheme,
+  basic:emp.basic,allowances:emp.allowances,festival:festival,gross:gross,contributionBase:base,
+  employeeContribution:empC,employerContribution:erC,cit:cit,absentDays:absentDays,absentDeduction:absentDed,
+  annualTaxable:taxable,annualTax:tax,tds:tds,net:gross-empC-cit-tds-absentDed,employerCost:gross+erC}}
 
-// ---------- Demo seed (sample data, in-browser only) ----------
-var DEPARTMENTS = ["Engineering","Sales","Operations","Finance","HR & Admin"];
-var LEAVE_LABEL = {home:"Home leave",sick:"Sick leave",festival:"Festival / public holiday",unpaid:"Unpaid leave",maternity:"Maternity leave",paternity:"Paternity leave",mourning:"Mourning leave"};
-var ATT_LABEL = {present:"Present",absent:"Absent",leave:"On leave",half:"Half day",wfh:"WFH"};
-
-function seed(){
-  var today = todayIso();
-  var demo = [
-    ["Aarav Sharma","Senior Developer","Engineering",95000,15000,"ssf",0,"2023-04-17"],
-    ["Priya Shrestha","Product Designer","Engineering",72000,10000,"ssf",0,"2024-01-08"],
-    ["Bibek Tamang","Sales Executive","Sales",45000,12000,"ssf",0,"2024-07-15"],
-    ["Sunita Gurung","Accountant","Finance",58000,8000,"pf",10,"2022-11-01"],
-    ["Rohan Karki","Operations Officer","Operations",52000,9000,"ssf",0,"2023-09-04"],
-    ["Anisha Poudel","HR Officer","HR & Admin",55000,7000,"ssf",0,"2024-03-11"],
-    ["Dipesh Magar","Support Specialist","Operations",38000,6000,"ssf",0,"2025-02-03"],
-    ["Kritika Adhikari","Marketing Lead","Sales",68000,11000,"ssf",0,"2023-06-19"]
-  ];
-  var employees = demo.map(function(d,i){
-    return { id:i+1, name:d[0], role:d[1], department:d[2], basic:d[3], allowances:d[4], scheme:d[5],
-      citPercent:d[6], joinDate:d[7], email:d[0].toLowerCase().replace(/[^a-z]+/g,".")+"@demo.taskvana.example",
-      phone:"98XXXXXXXX", homeBalance:18, sickBalance:12, isDemo:true };
-  });
-  var leaves = [
-    {id:1, employeeId:2, type:"home", startDate:addDays(today,5), endDate:addDays(today,7), days:3, reason:"Family trip to Pokhara", status:"pending"},
-    {id:2, employeeId:3, type:"sick", startDate:today, endDate:addDays(today,1), days:2, reason:"Fever, resting at home", status:"pending"},
-    {id:3, employeeId:1, type:"festival", startDate:addDays(today,12), endDate:addDays(today,12), days:1, reason:"Family festival at home", status:"approved"},
-    {id:4, employeeId:4, type:"home", startDate:addDays(today,-20), endDate:addDays(today,-18), days:3, reason:"Personal work in Butwal", status:"approved"}
-  ];
-  var attendance = [];
-  [0,-1,-2].forEach(function(offset){
-    var date = addDays(today, offset);
-    employees.forEach(function(e){
-      var status = "present";
-      if(offset===0 && e.id===3) status = "leave";
-      else if(offset===0 && e.id===7) status = "wfh";
-      else if(offset===-1 && e.id===6) status = "wfh";
-      attendance.push({employeeId:e.id, date:date, status:status});
-    });
-  });
-  return {
-    today:today,
-    settings:{companyName:"TaskVana Demo Office, Kathmandu", includeFestival:false, ssfEmployeePct:11, ssfEmployerPct:20},
-    employees:employees, leaves:leaves, attendance:attendance, runs:[],
-    nextEmpId:9, nextLeaveId:5, nextRunId:1
-  };
-}
-
-var state = seed();
-var ui = { tab:"overview", notice:"", search:"", dept:"All", attDate:"", confirmReset:false, sheet:null };
-
-function npr(n){ return "रू " + Math.round(n).toLocaleString("en-IN"); }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function initials(name){ return name.split(" ").map(function(p){return p[0];}).slice(0,2).join("").toUpperCase(); }
-function empById(id){ return state.employees.filter(function(e){return e.id===id;})[0]; }
-function periodLabel(){ var bs = adToBs(state.today); return BS_MONTHS[bs.month-1]+" "+bs.year+" BS"; }
+// ---------- Seed data (sample only) ----------
+var DEPARTMENTS=["Engineering","Sales","Operations","Finance","HR & Admin"];
+var LEAVE_LABEL={home:"Home leave",sick:"Sick leave",festival:"Festival / public holiday",unpaid:"Unpaid leave",maternity:"Maternity leave",paternity:"Paternity leave",mourning:"Mourning leave"};
+var ATT_LABEL={present:"Present",absent:"Absent",leave:"On leave",half:"Half day",wfh:"WFH"};
+var ROLES=["Admin","HR Manager","Manager","Finance","Employee"];
+function mkEmp(id,d,branch){return{id:id,name:d[0],role:d[1],department:d[2],branch:branch,basic:d[3],allowances:d[4],
+ scheme:d[5],citPercent:d[6],joinDate:d[7],contractEnd:d[8]||"",pan:d[9]||"30XXXXXXX",
+ email:d[0].toLowerCase().replace(/[^a-z]+/g,".")+"@demo.taskvana.example",phone:"98XXXXXXXX",
+ homeBalance:18,sickBalance:12,status:"Active",isDemo:true}}
+function seedCompany(today,name,pan,branches,rows){
+ var employees=rows.map(function(d,i){return mkEmp(i+1,d,branches[i%branches.length])});
+ var attendance=[];[0,-1,-2,-3,-4].forEach(function(off){var date=addDays(today,off);
+  employees.forEach(function(e){var st="present";
+   if(off===0&&e.id===3)st="leave";else if(off===0&&e.id===7)st="wfh";
+   else if(off===-1&&e.id===6)st="wfh";else if(off===-2&&e.id===5)st="absent";
+   attendance.push({employeeId:e.id,date:date,status:st})})});
+ return{settings:{companyName:name,companyPan:pan,includeFestival:false,ssfEmployeePct:11,ssfEmployerPct:20,
+   taxSlabs:[[1000000,1],[500000,10],[1000000,20],[1500000,27],[0,29]]},
+  branches:branches,employees:employees,
+  leaves:[
+   {id:1,employeeId:2,type:"home",startDate:addDays(today,5),endDate:addDays(today,7),days:3,reason:"Family trip to Pokhara",status:"pending"},
+   {id:2,employeeId:3,type:"sick",startDate:today,endDate:addDays(today,1),days:2,reason:"Fever, resting at home",status:"pending"},
+   {id:3,employeeId:1,type:"festival",startDate:addDays(today,12),endDate:addDays(today,12),days:1,reason:"Family festival at home",status:"approved"},
+   {id:4,employeeId:4,type:"home",startDate:addDays(today,-20),endDate:addDays(today,-18),days:3,reason:"Personal work in Butwal",status:"approved"}],
+  attendance:attendance,runs:[],
+  candidates:[
+   {id:1,name:"Sagar Thapa",role:"Backend Developer",stage:"Interview",source:"Referral",applied:addDays(today,-6)},
+   {id:2,name:"Mina Karki",role:"Sales Executive",stage:"Screening",source:"Job portal",applied:addDays(today,-3)},
+   {id:3,name:"Ramesh Bista",role:"Accountant",stage:"Offer",source:"Walk-in",applied:addDays(today,-14)}],
+  reviews:[
+   {id:1,employeeId:1,period:"Q2 FY "+fiscalYear(today).split(" ")[0],rating:4,note:"Shipped payroll module ahead of schedule."},
+   {id:2,employeeId:2,period:"Q2 FY "+fiscalYear(today).split(" ")[0],rating:5,note:"Excellent design system work."}],
+  expenses:[
+   {id:1,employeeId:3,category:"Travel",amount:4500,note:"Client visit, Bhaktapur",date:addDays(today,-2),status:"pending"},
+   {id:2,employeeId:5,category:"Meals",amount:1200,note:"Team lunch during stock count",date:addDays(today,-5),status:"approved"}],
+  assets:[
+   {id:1,name:"Laptop — Dell Latitude 5440",tag:"TV-LAP-001",assignedTo:1,status:"Assigned"},
+   {id:2,name:"Monitor — 24in",tag:"TV-MON-004",assignedTo:2,status:"Assigned"},
+   {id:3,name:"Phone — office SIM handset",tag:"TV-PHN-002",assignedTo:null,status:"Available"}],
+  documents:[
+   {id:1,name:"Company registration certificate",type:"Company",owner:"Company",expiry:addDays(today,300)},
+   {id:2,name:"Tax clearance FY previous",type:"Tax",owner:"Company",expiry:addDays(today,40)},
+   {id:3,name:"Office lease — Kathmandu HQ",type:"Lease",owner:"Company",expiry:addDays(today,25)}],
+  holidays:(function(){var bs=adToBs(today),y=bs.year;
+   var list=[
+    {id:1,name:"Maghe Sankranti (1 Magh)",date:bsToAd(y,10,1)},
+    {id:2,name:"Nepali New Year (1 Baishakh)",date:bsToAd(y+1,1,1)},
+    {id:3,name:"Dashain period (Ashwin — confirm official dates)",date:bsToAd(y+1,6,15)},
+    {id:4,name:"Tihar / Deepawali period (Kartik — confirm official dates)",date:bsToAd(y+1,7,10)}];
+   return list.filter(function(h){return h.date>=today})})(),
+  readNotifs:[],nextIds:{emp:employees.length+1,leave:5,run:1,cand:4,review:3,exp:3,asset:4,doc:4,hol:5}}}
+function seedAll(){
+ var today=todayIso();
+ return{version:3,activeCompany:"c1",
+  companies:[{id:"c1",name:"TaskVana Demo Office"},{id:"c2",name:"Himalayan Retail (Demo)"}],
+  data:{
+   c1:seedCompany(today,"TaskVana Demo Office, Kathmandu","601XXXXXX",["Kathmandu HQ","Lalitpur Branch"],[
+    ["Aarav Sharma","Senior Developer","Engineering",95000,15000,"ssf",0,"2023-04-17",addDays(today,180)],
+    ["Priya Shrestha","Product Designer","Engineering",72000,10000,"ssf",0,"2024-01-08",addDays(today,20)],
+    ["Bibek Tamang","Sales Executive","Sales",45000,12000,"ssf",0,"2024-07-15",addDays(today,90)],
+    ["Sunita Gurung","Accountant","Finance",58000,8000,"pf",10,"2022-11-01",""],
+    ["Rohan Karki","Operations Officer","Operations",52000,9000,"ssf",0,"2023-09-04",addDays(today,35)],
+    ["Anisha Poudel","HR Officer","HR & Admin",55000,7000,"ssf",0,"2024-03-11",""],
+    ["Dipesh Magar","Support Specialist","Operations",38000,6000,"ssf",0,"2025-02-03",addDays(today,120)],
+    ["Kritika Adhikari","Marketing Lead","Sales",68000,11000,"ssf",0,"2023-06-19",""]]),
+   c2:seedCompany(today,"Himalayan Retail Pvt. Ltd. (Demo), Pokhara","602XXXXXX",["Pokhara Store","Butwal Store"],[
+    ["Nabin Gurung","Store Manager","Operations",62000,9000,"ssf",0,"2023-02-01",addDays(today,60)],
+    ["Sarita Magar","Cashier","Sales",32000,5000,"ssf",0,"2024-05-06",addDays(today,15)],
+    ["Prakash KC","Inventory Officer","Operations",42000,6000,"pf",5,"2022-08-15",""],
+    ["Deepa Sharma","HR Assistant","HR & Admin",40000,5000,"ssf",0,"2024-09-02",""]])}}}
+// ---------- State + persistence (browser localStorage, demo only) ----------
+var LS_KEY="taskvana-hrms-demo-v3",LS_UI="taskvana-hrms-demo-ui";
+function loadState(){try{var raw=localStorage.getItem(LS_KEY);if(raw){var s=JSON.parse(raw);
+ if(s&&s.version===3&&s.data&&s.data[s.activeCompany])return s}}catch(e){}return seedAll()}
+var state=loadState();
+var ui={tab:"dashboard",notice:"",search:"",dept:"All",branch:"All",attDate:"",role:"Admin",
+ dark:false,collapsed:false,sideOpen:false,sheet:null,confirmReset:false,selfId:null,chat:[],globalQ:"",showNotifs:false};
+try{var savedUi=JSON.parse(localStorage.getItem(LS_UI)||"{}");
+ if(savedUi.dark)ui.dark=true;if(savedUi.collapsed)ui.collapsed=true;if(savedUi.role)ui.role=savedUi.role}catch(e){}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
+function saveUi(){try{localStorage.setItem(LS_UI,JSON.stringify({dark:ui.dark,collapsed:ui.collapsed,role:ui.role}))}catch(e){}}
+function D(){return state.data[state.activeCompany]}
+function today(){return todayIso()}
+function npr(n){return "रू "+Math.round(n).toLocaleString("en-IN")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function initials(n){return n.split(" ").map(function(p){return p[0]}).slice(0,2).join("").toUpperCase()}
+function empById(id){return D().employees.filter(function(e){return e.id===id})[0]}
+function periodLabel(){var bs=adToBs(today());return BS_MONTHS[bs.month-1]+" "+bs.year+" BS"}
+function pill(tone,text){return '<span class="pill '+tone+'">'+esc(text)+'</span>'}
+function can(action){
+ var r=ui.role;
+ if(r==="Admin")return true;
+ if(action==="approveLeave")return r==="HR Manager"||r==="Manager";
+ if(action==="payroll")return r==="HR Manager"||r==="Finance";
+ if(action==="editPeople")return r==="HR Manager";
+ if(action==="approveExpense")return r==="Finance"||r==="Manager";
+ if(action==="settings")return false;
+ if(action==="recruit")return r==="HR Manager"||r==="Manager";
+ return true}
+function visibleEmployees(){return D().employees.filter(function(e){
+ return ui.branch==="All"||e.branch===ui.branch})}
 function payrollLines(){
-  var absent = {};
-  state.attendance.forEach(function(a){
-    if(a.status==="absent" && a.date > addDays(state.today,-31) && a.date <= state.today)
-      absent[a.employeeId] = (absent[a.employeeId]||0)+1;
-  });
-  return state.employees.map(function(e){ return calcLine(e, state.settings, absent[e.id]||0); });
-}
-function totals(lines){
-  function sum(k){ return lines.reduce(function(a,l){return a+l[k];},0); }
-  return {gross:sum("gross"), net:sum("net"), tds:sum("tds"),
-    employeeContribution:sum("employeeContribution"), employerCost:sum("employerCost")};
-}
-function pill(tone,text){ return '<span class="pill '+tone+'">'+esc(text)+'</span>'; }
+ var absent={},t=today();
+ D().attendance.forEach(function(a){if(a.status==="absent"&&a.date>addDays(t,-31)&&a.date<=t)
+  absent[a.employeeId]=(absent[a.employeeId]||0)+1});
+ return visibleEmployees().map(function(e){return calcLine(e,D().settings,absent[e.id]||0)})}
+function totals(lines){function sum(k){return lines.reduce(function(a,l){return a+l[k]},0)}
+ return{gross:sum("gross"),net:sum("net"),tds:sum("tds"),employeeContribution:sum("employeeContribution"),
+  employerContribution:sum("employerContribution"),employerCost:sum("employerCost")}}
+function notifications(){
+ var t=today(),list=[];
+ D().leaves.filter(function(l){return l.status==="pending"}).forEach(function(l){
+  var e=empById(l.employeeId);list.push({id:"leave-"+l.id,icon:"🌴",tab:"leave",
+   text:"Leave approval: "+(e?e.name:"Employee")+" · "+(LEAVE_LABEL[l.type]||l.type)+" · "+l.days+" day(s)"})});
+ D().expenses.filter(function(x){return x.status==="pending"}).forEach(function(x){
+  var e=empById(x.employeeId);list.push({id:"exp-"+x.id,icon:"🧾",tab:"expenses",
+   text:"Expense approval: "+(e?e.name:"Employee")+" · "+x.category+" · "+npr(x.amount)})});
+ D().employees.forEach(function(e){if(e.contractEnd){var d=daysBetween(t,e.contractEnd);
+  if(d>=0&&d<=45)list.push({id:"contract-"+e.id+"-"+e.contractEnd,icon:"📄",tab:"people",
+   text:"Contract expires in "+d+" day(s): "+e.name+" ("+adToBs(e.contractEnd).label+")"})}});
+ D().documents.forEach(function(doc){if(doc.expiry){var d=daysBetween(t,doc.expiry);
+  if(d>=0&&d<=45)list.push({id:"doc-"+doc.id+"-"+doc.expiry,icon:"🗂",tab:"documents",
+   text:"Document expiring in "+d+" day(s): "+doc.name})}});
+ D().holidays.forEach(function(h){var d=daysBetween(t,h.date);
+  if(d>=0&&d<=14)list.push({id:"hol-"+h.id,icon:"🎉",tab:"settings",
+   text:"Upcoming holiday in "+d+" day(s): "+h.name+" ("+adToBs(h.date).label+")"})});
+ return list}
+function unreadCount(){var read=D().readNotifs||[];
+ return notifications().filter(function(n){return read.indexOf(n.id)<0}).length}
+function download(name,content,type){
+ var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function csvCell(v){var s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function toCsv(rows){return rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n")}
+function parseCsv(text){
+ var rows=[],row=[],cell="",q=false;
+ for(var i=0;i<text.length;i++){var c=text[i];
+  if(q){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+  else if(c==='"')q=true;
+  else if(c===","){row.push(cell);cell=""}
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cell);cell="";
+   if(row.join("").trim()!=="")rows.push(row);row=[]}
+  else cell+=c}
+ row.push(cell);if(row.join("").trim()!=="")rows.push(row);return rows}
 
-// ---------- Render ----------
+// ---------- Navigation ----------
+var NAV=[["dashboard","▦","Dashboard"],["people","👥","Employees"],["self","🙋","Self-service"],
+ ["attendance","🕘","Attendance"],["leave","🌴","Leave"],["payroll","💰","Payroll"],
+ ["recruitment","🎯","Recruitment"],["performance","⭐","Performance"],["expenses","🧾","Expenses"],
+ ["assets","💻","Assets"],["documents","🗂","Documents"],["reports","📊","Reports"],
+ ["assistant","🤖","AI Assistant (demo)"],["settings","⚙","Settings"],["deploy","🚀","Deployment plan"]];
+function navBadge(tab){
+ if(tab==="leave")return D().leaves.filter(function(l){return l.status==="pending"}).length;
+ if(tab==="expenses")return D().expenses.filter(function(x){return x.status==="pending"}).length;
+ return 0}
 function render(){
-  var lines = payrollLines(), tot = totals(lines);
-  var pending = state.leaves.filter(function(l){return l.status==="pending";});
-  var presentToday = state.employees.filter(function(e){
-    var a = state.attendance.filter(function(x){return x.date===state.today && x.employeeId===e.id;})[0];
-    return a && (a.status==="present"||a.status==="wfh"||a.status==="half");
-  }).length;
-  var tabs = [["overview","Overview"],["people","People"],
-    ["leave","Leave"+(pending.length?" ("+pending.length+")":"")],
-    ["attendance","Attendance"],["payroll","Payroll"]];
+ document.documentElement.classList.toggle("dark",ui.dark);
+ var lines=payrollLines(),tot=totals(lines),unread=unreadCount();
+ var company=state.companies.filter(function(c){return c.id===state.activeCompany})[0];
+ var html='<div class="layout">';
+ if(ui.sideOpen)html+='<div class="scrim" data-act="close-side"></div>';
+ html+='<aside class="'+(ui.collapsed?"collapsed ":"")+(ui.sideOpen?"open":"")+'" aria-label="Main navigation">'
+  +'<div class="brand"><div class="logo"><span class="logo-mark">T</span><span class="lbl">TaskVana</span></div>'
+  +'<div class="brand-sub">HRMS · Nepal<br>Development demo — sample data</div></div>'
+  +'<nav class="side">'+NAV.map(function(n){var b=navBadge(n[0]);
+    return '<button type="button" data-act="tab" data-tab="'+n[0]+'" class="'+(ui.tab===n[0]?"on":"")+'" aria-current="'+(ui.tab===n[0])+'">'
+     +'<span class="ic" aria-hidden="true">'+n[1]+'</span><span class="lbl">'+esc(n[2])+'</span>'
+     +(b?'<span class="badge">'+b+'</span>':"")+'</button>'}).join("")
+  +'</nav><div class="side-foot">'+esc(adToBs(today()).label)+'<br>'+esc(today())+' AD<br>FY '+esc(fiscalYear(today()))+'</div></aside>';
 
-  var html = "";
-  html += '<header><div class="brand"><span class="logo">TaskVana</span><span class="mod">HR &amp; Payroll</span>'
-    + pill("amber","DEMO — sample data") + '</div>'
-    + '<p class="sub">'+esc(state.settings.companyName)+' · '+esc(adToBs(state.today).label)+' · '+esc(state.today)+' AD</p>'
-    + '<p class="sub">Public demo — try anything; changes stay in this tab and reset on refresh.</p></header>';
+ html+='<main><div class="topbar">'
+  +'<button type="button" class="iconbtn hamb" data-act="open-side" aria-label="Open menu">☰</button>'
+  +'<button type="button" class="iconbtn" data-act="collapse" aria-label="Collapse or expand navigation" title="Collapse navigation">⇤</button>'
+  +'<div class="searchwrap"><input class="input" id="global-search" aria-label="Global search" placeholder="Search employees, roles, departments…" value="'+esc(ui.globalQ)+'" autocomplete="off">'
+  +searchResults()+'</div>'
+  +'<select class="input" id="company-switch" aria-label="Switch company (demo datasets)">'
+  +state.companies.map(function(c){return '<option value="'+c.id+'"'+(c.id===state.activeCompany?" selected":"")+'>'+esc(c.name)+'</option>'}).join("")
+  +'</select>'
+  +'<select class="input" id="branch-switch" aria-label="Filter by branch"><option value="All"'+(ui.branch==="All"?" selected":"")+'>All branches</option>'
+  +D().branches.map(function(b){return '<option'+(ui.branch===b?" selected":"")+'>'+esc(b)+'</option>'}).join("")+'</select>'
+  +'<select class="input" id="role-switch" aria-label="Demo role switcher (permissions preview)">'
+  +ROLES.map(function(r){return '<option'+(ui.role===r?" selected":"")+'>'+esc(r)+'</option>'}).join("")+'</select>'
+  +'<button type="button" class="iconbtn" data-act="notifs" aria-label="Notifications, '+unread+' unread">🔔'
+  +(unread?'<span class="dot">'+unread+'</span>':"")+'</button>'
+  +'<button type="button" class="iconbtn" data-act="dark" aria-label="Toggle dark mode">'+(ui.dark?"☀":"🌙")+'</button>'
+  +'</div>';
 
-  if(ui.notice) html += '<div class="notice" role="status"><span>'+esc(ui.notice)+'</span>'
-    + '<button type="button" data-act="dismiss" aria-label="Dismiss notice">✕</button></div>';
+ html+='<div class="flex" style="align-items:center;flex-wrap:wrap;margin-bottom:6px">'
+  +pill("amber","DEMO — sample data, saved in this browser only")
+  +pill("blue","Role preview: "+ui.role)
+  +'<span class="muted small">'+esc(company?company.name:"")+' · '+esc(ui.branch)+'</span></div>';
+ if(ui.notice)html+='<div class="notice" role="status"><span>'+esc(ui.notice)+'</span>'
+  +'<button type="button" data-act="dismiss" aria-label="Dismiss notice">✕</button></div>';
+ if(ui.showNotifs)html+=viewNotifications();
 
-  html += '<section class="hero" aria-label="Payroll summary">'
-    + '<p class="lbl">Net salary payable · '+esc(periodLabel())+'</p>'
-    + '<p class="big num">'+npr(tot.net)+'</p>'
-    + '<div class="stats">'
-    + '<div class="stat"><b class="num">'+state.employees.length+'</b><span>Employees</span></div>'
-    + '<button type="button" class="stat" data-act="tab" data-tab="attendance" aria-label="View attendance"><b class="num">'+presentToday+'<small>/'+state.employees.length+'</small></b><span>Present today</span></button>'
-    + '<button type="button" class="stat" data-act="tab" data-tab="leave" aria-label="View pending leave"><b class="num"'+(pending.length?' style="color:var(--amber)"':'')+'>'+pending.length+'</b><span>Leave pending</span></button>'
-    + '</div><div class="actions">'
-    + '<button type="button" class="btn primary" data-act="tab" data-tab="payroll">Review payroll</button>'
-    + '<button type="button" class="btn" data-act="apply-leave">Apply leave</button>'
-    + '<button type="button" class="btn" data-act="add-emp">Add employee</button>'
-    + '</div></section>';
-
-  html += '<nav class="tabs" aria-label="Sections">' + tabs.map(function(t){
-    return '<button type="button" data-act="tab" data-tab="'+t[0]+'" aria-pressed="'+(ui.tab===t[0])+'">'+esc(t[1])+'</button>';
-  }).join("") + '</nav>';
-
-  if(ui.tab==="overview") html += viewOverview(lines, tot, pending);
-  else if(ui.tab==="people") html += viewPeople(lines);
-  else if(ui.tab==="leave") html += viewLeave();
-  else if(ui.tab==="attendance") html += viewAttendance();
-  else if(ui.tab==="payroll") html += viewPayroll(lines, tot);
-
-  html += '<footer><p>Demo module for TaskVana. SSF, PF/CIT and income-tax figures are estimates — verify current rates with SSF / IRD Nepal or your accountant before paying real salaries. Not a compliance product.</p>'
-    + '<div class="links">'
-    + '<a href="https://www.bsrcg.com/articles/ssf-compliance-nepal" target="_blank" rel="noreferrer">SSF rates source</a>'
-    + '<a href="https://sajilox.com/tool/nepal-income-tax-calculator" target="_blank" rel="noreferrer">Tax slabs FY 2083/84 source</a>'
-    + '<a href="https://www.nepalhrms.com/blog/leave-rules-nepal/" target="_blank" rel="noreferrer">Leave rules source</a></div>'
-    + '<button type="button" class="btn small" data-act="reset" style="margin-top:12px">'
-    + (ui.confirmReset ? "Tap again — reset loses your edits" : "Reset demo data") + '</button></footer>';
-
-  document.getElementById("app").innerHTML = html;
-  renderSheet(lines);
+ var views={dashboard:viewDashboard,people:viewPeople,self:viewSelf,attendance:viewAttendance,
+  leave:viewLeave,payroll:viewPayroll,recruitment:viewRecruitment,performance:viewPerformance,
+  expenses:viewExpenses,assets:viewAssets,documents:viewDocuments,reports:viewReports,
+  assistant:viewAssistant,settings:viewSettings,deploy:viewDeploy};
+ html+=(views[ui.tab]||viewDashboard)(lines,tot);
+ html+='<footer>TaskVana HRMS development demo. SSF, PF/CIT and income-tax figures are estimates — verify current '
+  +'rates with SSF / IRD Nepal or your accountant before paying real salaries. Not a compliance product. '
+  +'Production (taskvana.vercel.app) is not modified by this demo.<br>'
+  +'<a href="https://www.bsrcg.com/articles/ssf-compliance-nepal" target="_blank" rel="noreferrer">SSF rates source</a> · '
+  +'<a href="https://sajilox.com/tool/nepal-income-tax-calculator" target="_blank" rel="noreferrer">Tax slabs FY 2083/84 source</a> · '
+  +'<a href="https://www.nepalhrms.com/blog/leave-rules-nepal/" target="_blank" rel="noreferrer">Leave rules source</a>'
+  +'<div class="actions no-print"><button type="button" class="btn small" data-act="reset">'
+  +(ui.confirmReset?"Tap again — reset loses your demo edits":"Reset demo data")+'</button></div></footer>';
+ html+='</main></div>';
+ document.getElementById("app").innerHTML=html;
+ renderSheet(lines);
 }
-
-function leaveRow(l, compact){
-  var e = empById(l.employeeId);
-  var name = e ? e.name : "Former employee";
-  var html = '<li class="card">';
-  if(compact){
-    html += '<div class="flex" style="align-items:center;flex-wrap:wrap"><div class="grow">'
-      + '<div class="bold">'+esc(name)+' · '+esc(LEAVE_LABEL[l.type]||l.type)+'</div>'
-      + '<div class="muted">'+esc(adToBs(l.startDate).label)+' → '+esc(adToBs(l.endDate).label)+' · '+l.days+' day'+(l.days===1?"":"s")
-      + (l.reason ? ' · '+esc(l.reason) : '') + '</div></div>'
-      + '<button type="button" class="btn green" data-act="decide" data-id="'+l.id+'" data-decision="approved">Approve</button>'
-      + '<button type="button" class="btn" data-act="decide" data-id="'+l.id+'" data-decision="rejected">Reject</button></div>';
-  } else {
-    html += '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="bold">'+esc(name)+'</span>'
-      + pill(l.status==="approved"?"green":l.status==="rejected"?"red":"amber", l.status)
-      + pill("dim", LEAVE_LABEL[l.type]||l.type) + '</div>'
-      + '<p class="small" style="margin:6px 0 0">'+esc(adToBs(l.startDate).label)+' → '+esc(adToBs(l.endDate).label)
-      + ' · '+l.days+' day'+(l.days===1?"":"s")+' <span class="muted">('+esc(l.startDate)+' to '+esc(l.endDate)+' AD)</span></p>'
-      + (l.reason ? '<p class="muted" style="margin:4px 0 0">“'+esc(l.reason)+'”</p>' : '');
-    if(l.status==="pending"){
-      html += '<div class="actions"><button type="button" class="btn green" data-act="decide" data-id="'+l.id+'" data-decision="approved">Approve</button>'
-        + '<button type="button" class="btn" data-act="decide" data-id="'+l.id+'" data-decision="rejected">Reject</button></div>';
-    } else {
-      html += '<button type="button" class="linkbtn" data-act="decide" data-id="'+l.id+'" data-decision="pending">Undo decision</button>';
-    }
-  }
-  return html + '</li>';
-}
-
-function viewOverview(lines, tot, pending){
-  var html = "";
-  if(pending.length){
-    html += '<section aria-label="Pending leave approvals"><h2>Needs approval</h2><ul class="rows">'
-      + pending.map(function(l){return leaveRow(l,true);}).join("") + '</ul></section>';
-  }
-  var byDept = {}, order = [];
-  lines.forEach(function(l){
-    if(!byDept[l.department]){ byDept[l.department] = {count:0,net:0}; order.push(l.department); }
-    byDept[l.department].count += 1; byDept[l.department].net += l.net;
-  });
-  var maxNet = Math.max.apply(null,[1].concat(order.map(function(d){return byDept[d].net;})));
-  html += '<section aria-label="Payroll by department" style="margin-top:24px">'
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Payroll by department · '+esc(periodLabel())+'</h2>'
-    + '<button type="button" class="linkbtn" data-act="tab" data-tab="payroll" style="color:var(--accent)">Full payroll</button></div>'
-    + '<div class="card">' + order.map(function(d){
-        var v = byDept[d];
-        return '<div class="bar-row"><div class="bar-head"><span class="bold">'+esc(d)+' <span class="muted">('+v.count+')</span></span>'
-          + '<span class="num bold">'+npr(v.net)+'</span></div>'
-          + '<div class="bar"><i style="width:'+Math.round(v.net/maxNet*100)+'%"></i></div></div>';
-      }).join("")
-    + '<div class="grid4 divider num">'
-    + '<div><div class="muted">Gross</div><b>'+npr(tot.gross)+'</b></div>'
-    + '<div><div class="muted">TDS to IRD</div><b>'+npr(tot.tds)+'</b></div>'
-    + '<div><div class="muted">SSF/PF employee</div><b>'+npr(tot.employeeContribution)+'</b></div>'
-    + '<div><div class="muted">Employer cost</div><b>'+npr(tot.employerCost)+'</b></div>'
-    + '</div></div></section>';
-
-  var top = lines.slice().sort(function(a,b){return b.net-a.net;}).slice(0,5);
-  html += '<section aria-label="Top payslips" style="margin-top:24px"><h2>This month\'s payslips</h2>'
-    + '<ul class="rows">' + top.map(function(l){
-        return '<li class="card"><div class="flex" style="align-items:center">'
-          + '<span class="avatar sm" aria-hidden="true">'+esc(initials(l.name))+'</span>'
-          + '<div class="grow"><div class="bold">'+esc(l.name)+'</div>'
-          + '<div class="muted" style="font-size:12px">'+esc(l.department)+' · '+(l.scheme==="ssf"?"SSF":"PF/CIT")+'</div></div>'
-          + '<span class="num" style="font-weight:900">'+npr(l.net)+'</span>'
-          + '<button type="button" class="btn small" data-act="payslip" data-id="'+l.employeeId+'">Payslip</button></div></li>';
-      }).join("") + '</ul></section>';
-  return html;
-}
-
+function searchResults(){
+ var q=ui.globalQ.trim().toLowerCase();if(q.length<2)return "";
+ var hits=D().employees.filter(function(e){
+  return(e.name+" "+e.role+" "+e.department+" "+e.branch).toLowerCase().indexOf(q)>=0}).slice(0,6);
+ if(!hits.length)return '<div class="search-results"><p class="muted small" style="margin:8px 11px">No matches.</p></div>';
+ return '<div class="search-results">'+hits.map(function(e){
+  return '<button type="button" data-act="search-emp" data-id="'+e.id+'"><span class="bold">'+esc(e.name)+'</span> '
+   +'<span class="muted small">'+esc(e.role)+' · '+esc(e.department)+' · '+esc(e.branch)+'</span></button>'}).join("")+'</div>'}
+function viewNotifications(){
+ var list=notifications(),read=D().readNotifs||[];
+ return '<section class="card" aria-label="Notification centre" style="margin-bottom:16px">'
+  +'<div class="flex" style="align-items:center"><h2 class="grow" style="margin:0">Notification centre</h2>'
+  +'<button type="button" class="btn small" data-act="notifs-read">Mark all read</button>'
+  +'<button type="button" class="btn small" data-act="notifs">Close</button></div>'
+  +(list.length?'<ul class="rows" style="margin-top:12px">'+list.map(function(n){
+     var isRead=read.indexOf(n.id)>=0;
+     return '<li><button type="button" data-act="notif-go" data-tab="'+n.tab+'" data-id="'+esc(n.id)+'" '
+      +'style="width:100%;text-align:left;padding:11px 13px;border-radius:11px;background:var(--surface2);opacity:'+(isRead?.65:1)+'">'
+      +n.icon+' '+esc(n.text)+(isRead?"":' '+pill("blue","new"))+'</button></li>'}).join("")+'</ul>'
+    :'<p class="empty">Nothing needs attention right now.</p>')
+  +'<p class="muted small" style="margin:10px 0 0">Demo notifications are generated in your browser from pending approvals, contract/document expiry and upcoming holidays. Production would send email/push from a server.</p></section>'}
+// ---------- Views: dashboard / people / self-service ----------
+function pageHead(title,sub){return '<h1>'+esc(title)+'</h1><p class="page-sub">'+sub+'</p>'}
+function leaveRow(l,compact){
+ var e=empById(l.employeeId),name=e?e.name:"Former employee";
+ var meta=esc(adToBs(l.startDate).label)+" → "+esc(adToBs(l.endDate).label)+" · "+l.days+" day"+(l.days===1?"":"s")
+  +(l.reason?" · "+esc(l.reason):"");
+ var btns="";
+ if(l.status==="pending"){
+  btns=can("approveLeave")
+   ?'<button type="button" class="btn green small" data-act="decide" data-id="'+l.id+'" data-decision="approved">Approve</button>'
+    +'<button type="button" class="btn small" data-act="decide" data-id="'+l.id+'" data-decision="rejected">Reject</button>'
+   :pill("dim","Waiting for approver (switch role to Manager/HR/Admin to decide)")}
+ else btns=pill(l.status==="approved"?"green":"red",l.status)
+  +(can("approveLeave")?' <button type="button" class="btn small" data-act="decide" data-id="'+l.id+'" data-decision="pending">Undo</button>':"");
+ return '<li class="card" style="padding:14px"><div class="flex" style="align-items:center;flex-wrap:wrap">'
+  +'<span class="avatar sm" aria-hidden="true">'+esc(initials(name))+'</span>'
+  +'<div class="grow"><div class="bold">'+esc(name)+' · '+esc(LEAVE_LABEL[l.type]||l.type)+'</div>'
+  +'<div class="muted small">'+meta+(compact?"":' <span>('+esc(l.startDate)+' to '+esc(l.endDate)+' AD)</span>')+'</div></div>'
+  +btns+'</div></li>'}
+function viewDashboard(lines,tot){
+ var t=today(),pending=D().leaves.filter(function(l){return l.status==="pending"});
+ var present=visibleEmployees().filter(function(e){
+  var a=D().attendance.filter(function(x){return x.date===t&&x.employeeId===e.id})[0];
+  return a&&(a.status==="present"||a.status==="wfh"||a.status==="half")}).length;
+ var expPending=D().expenses.filter(function(x){return x.status==="pending"}).length;
+ var html=pageHead("Dashboard",esc(D().settings.companyName)+" · "+esc(adToBs(t).label)+" · FY "+esc(fiscalYear(t)));
+ html+='<section class="hero" aria-label="Payroll summary"><div class="row"><div>'
+  +'<p class="lbl">Net salary payable · '+esc(periodLabel())+'</p><p class="big num">'+npr(tot.net)+'</p>'
+  +'<p class="lbl num">Gross '+npr(tot.gross)+' · TDS '+npr(tot.tds)+' · Employer cost '+npr(tot.employerCost)+'</p></div>'
+  +'<div class="actions" style="margin:0"><button type="button" class="btn primary" data-act="tab" data-tab="payroll">Review payroll</button>'
+  +'<button type="button" class="btn" data-act="apply-leave">Apply leave</button>'
+  +'<button type="button" class="btn" data-act="add-emp">Add employee</button></div></div></section>';
+ html+='<div class="grid g4">'
+  +kpi("Employees",visibleEmployees().length,ui.branch==="All"?"All branches":ui.branch,"people")
+  +kpi("Present today",present+" / "+visibleEmployees().length,"Incl. WFH & half day","attendance")
+  +kpi("Leave pending",pending.length,"Awaiting approval","leave")
+  +kpi("Expenses pending",expPending,"Awaiting approval","expenses")+'</div>';
+ var byDept={},order=[];
+ lines.forEach(function(l){if(!byDept[l.department]){byDept[l.department]={count:0,net:0};order.push(l.department)}
+  byDept[l.department].count++;byDept[l.department].net+=l.net});
+ var maxNet=Math.max.apply(null,[1].concat(order.map(function(d){return byDept[d].net})));
+ var attToday={present:0,wfh:0,half:0,leave:0,absent:0,unmarked:0};
+ visibleEmployees().forEach(function(e){
+  var a=D().attendance.filter(function(x){return x.date===t&&x.employeeId===e.id})[0];
+  if(a)attToday[a.status]=(attToday[a.status]||0)+1;else attToday.unmarked++});
+ var inCount=attToday.present+attToday.wfh+attToday.half;
+ var pct=visibleEmployees().length?Math.round(inCount/visibleEmployees().length*100):0;
+ html+='<div class="grid g2" style="margin-top:16px">'
+  +'<section class="card" aria-label="Payroll by department"><h2>Payroll by department · '+esc(periodLabel())+'</h2>'
+  +(order.length?order.map(function(d){var v=byDept[d];
+    return '<div class="bar-row"><div class="bar-head"><span class="bold">'+esc(d)+' <span class="muted">('+v.count+')</span></span>'
+     +'<span class="num bold">'+npr(v.net)+'</span></div><div class="bar"><i style="width:'+Math.round(v.net/maxNet*100)+'%"></i></div></div>'}).join("")
+   :'<p class="empty">No employees in this branch yet.</p>')+'</section>'
+  +'<section class="card" aria-label="Attendance today"><h2>Attendance today</h2>'
+  +'<div class="donut" role="img" aria-label="'+pct+' percent in today" style="background:conic-gradient(var(--blue) '+pct+'%,var(--surface2) 0)"><i><b class="num" style="font-size:22px">'+pct+'%</b><span class="muted small">in today</span></i></div>'
+  +'<p class="muted small" style="text-align:center;margin:12px 0 0">Present '+attToday.present+' · WFH '+attToday.wfh
+  +' · Half '+attToday.half+' · On leave '+attToday.leave+' · Absent '+attToday.absent+' · Unmarked '+attToday.unmarked+'</p>'
+  +'<div class="actions" style="justify-content:center"><button type="button" class="btn small" data-act="tab" data-tab="attendance">Mark attendance</button></div></section></div>';
+ if(pending.length)html+='<section style="margin-top:22px" aria-label="Pending leave approvals"><h2>Needs approval</h2><ul class="rows">'
+  +pending.map(function(l){return leaveRow(l,true)}).join("")+'</ul></section>';
+ var upcoming=D().holidays.filter(function(h){return h.date>=t}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,3);
+ var expiring=D().employees.filter(function(e){return e.contractEnd&&daysBetween(t,e.contractEnd)>=0&&daysBetween(t,e.contractEnd)<=45});
+ html+='<div class="grid g2" style="margin-top:22px">'
+  +'<section class="card"><h2>Upcoming public holidays</h2>'
+  +(upcoming.length?'<ul class="rows">'+upcoming.map(function(h){
+    return '<li class="flex" style="align-items:center"><span aria-hidden="true">🎉</span><div class="grow"><div class="bold">'+esc(h.name)+'</div>'
+     +'<div class="muted small">'+esc(adToBs(h.date).label)+' · '+esc(h.date)+' AD · in '+daysBetween(t,h.date)+' day(s)</div></div></li>'}).join("")+'</ul>'
+   :'<p class="empty">No upcoming holidays listed. Add them in Settings.</p>')+'</section>'
+  +'<section class="card"><h2>Contract expiry alerts</h2>'
+  +(expiring.length?'<ul class="rows">'+expiring.map(function(e){
+    return '<li class="flex" style="align-items:center"><span class="avatar sm" aria-hidden="true">'+esc(initials(e.name))+'</span>'
+     +'<div class="grow"><div class="bold">'+esc(e.name)+'</div><div class="muted small">Ends '+esc(adToBs(e.contractEnd).label)
+     +' · in '+daysBetween(t,e.contractEnd)+' day(s)</div></div>'+pill("amber","Renew soon")+'</li>'}).join("")+'</ul>'
+   :'<p class="empty">No contracts expiring in the next 45 days.</p>')+'</section></div>';
+ return html}
+function kpi(label,val,sub,tab){
+ return '<section class="card kpi"><button type="button" data-act="tab" data-tab="'+tab+'" aria-label="Open '+esc(label)+'">'
+  +'<span class="k-label">'+esc(label)+'</span><div class="k-val num">'+esc(val)+'</div>'
+  +'<span class="muted small">'+esc(sub)+'</span></button></section>'}
 function viewPeople(lines){
-  var depts = ["All"].concat(DEPARTMENTS);
-  state.employees.forEach(function(e){ if(depts.indexOf(e.department)<0) depts.push(e.department); });
-  var filtered = state.employees.filter(function(e){
-    return (ui.dept==="All"||e.department===ui.dept)
-      && (e.name+" "+e.role+" "+e.department).toLowerCase().indexOf(ui.search.toLowerCase())>=0;
-  });
-  var html = '<section aria-label="Employees"><div class="toolbar">'
-    + '<input class="input" id="search" aria-label="Search employees" placeholder="Search name, role, department" value="'+esc(ui.search)+'">'
-    + '<select class="input" id="dept" aria-label="Filter by department">'
-    + depts.map(function(d){return '<option'+(ui.dept===d?" selected":"")+'>'+esc(d)+'</option>';}).join("")
-    + '</select><button type="button" class="btn primary" data-act="add-emp">+ Add</button></div>'
-    + '<ul class="rows">' + filtered.map(function(e){
-        var line = lines.filter(function(l){return l.employeeId===e.id;})[0];
-        return '<li class="card"><div class="flex">'
-          + '<span class="avatar" aria-hidden="true">'+esc(initials(e.name))+'</span>'
-          + '<div class="grow"><div class="bold">'+esc(e.name)+' '+(e.isDemo?pill("dim","demo"):"")+'</div>'
-          + '<div class="muted">'+esc(e.role)+' · '+esc(e.department)+'</div>'
-          + '<div class="num small" style="margin-top:4px">Basic '+npr(e.basic)+' + allowances '+npr(e.allowances)+' · '
-          + (e.scheme==="ssf"?"SSF":"PF"+(e.citPercent?" + CIT "+e.citPercent+"%":""))+'</div>'
-          + '<div class="muted">Leave balance — home '+e.homeBalance+' days · sick '+e.sickBalance+' days'
-          + (e.joinDate ? ' · joined '+esc(adToBs(e.joinDate).label) : '') + '</div></div>'
-          + '<div class="right"><div class="muted" style="font-size:12px">Net / month</div>'
-          + '<div class="num" style="font-weight:900">'+(line?npr(line.net):"—")+'</div></div></div>'
-          + '<div class="actions" style="margin-top:12px">'
-          + (line?'<button type="button" class="btn small" data-act="payslip" data-id="'+e.id+'">Payslip</button>':"")
-          + '<button type="button" class="btn small" data-act="edit-emp" data-id="'+e.id+'">Edit</button></div></li>';
-      }).join("") + '</ul>';
-  if(!filtered.length) html += '<p class="empty">No employees match. Add one with + Add.</p>';
-  return html + '</section>';
-}
-
-function viewLeave(){
-  var sorted = state.leaves.slice().sort(function(a,b){
-    return (a.status==="pending"?0:1)-(b.status==="pending"?0:1) || b.id-a.id;
-  });
-  var html = '<section aria-label="Leave requests"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">'
-    + '<h2>Leave requests</h2><button type="button" class="btn primary" data-act="apply-leave">Apply leave</button></div>'
-    + '<p class="muted" style="margin:4px 0 0">Labour Act 2074 guide: home leave 1 day per 20 days worked, sick 12 days/year, 13 festival/public holidays. Demo — verify your office policy.</p>'
-    + '<ul class="rows">' + sorted.map(function(l){return leaveRow(l,false);}).join("") + '</ul>';
-  if(!sorted.length) html += '<p class="empty">No leave requests yet.</p>';
-  return html + '</section>';
-}
-
+ var depts=["All"].concat(DEPARTMENTS);
+ D().employees.forEach(function(e){if(depts.indexOf(e.department)<0)depts.push(e.department)});
+ var filtered=visibleEmployees().filter(function(e){
+  return(ui.dept==="All"||e.department===ui.dept)
+   &&(e.name+" "+e.role+" "+e.department+" "+e.branch).toLowerCase().indexOf(ui.search.toLowerCase())>=0});
+ var html=pageHead("Employees",visibleEmployees().length+" people · "+esc(ui.branch)
+  +" · CSV import/export is Excel-compatible. PAN shown masked in this demo.");
+ html+='<div class="toolbar"><input class="input" id="search" aria-label="Search employees" placeholder="Search name, role, department" value="'+esc(ui.search)+'">'
+  +'<select class="input" id="dept" aria-label="Filter by department">'
+  +depts.map(function(d){return '<option'+(ui.dept===d?" selected":"")+'>'+esc(d)+'</option>'}).join("")+'</select>'
+  +(can("editPeople")?'<button type="button" class="btn primary" data-act="add-emp">+ Add employee</button>':pill("dim","View only for role: "+ui.role))
+  +'<button type="button" class="btn" data-act="export-emp">Export CSV</button>'
+  +(can("editPeople")?'<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Import CSV'
+    +'<input type="file" id="import-emp" accept=".csv,text/csv" hidden></label>':"")
+  +'</div><p class="muted small" style="margin:-6px 0 14px">Import format (header row): name,role,department,branch,basic,allowances,scheme,joinDate — scheme is ssf or pf. Export a file first to see the exact format.</p>';
+ html+='<ul class="rows">'+filtered.map(function(e){
+  var line=lines.filter(function(l){return l.employeeId===e.id})[0];
+  return '<li class="card"><div class="flex"><span class="avatar" aria-hidden="true">'+esc(initials(e.name))+'</span>'
+   +'<div class="grow"><div class="bold">'+esc(e.name)+' '+(e.isDemo?pill("dim","demo"):"")+' '+pill(e.status==="Active"?"green":"amber",e.status)+'</div>'
+   +'<div class="muted small">'+esc(e.role)+' · '+esc(e.department)+' · '+esc(e.branch)+'</div>'
+   +'<div class="num small" style="margin-top:4px">Basic '+npr(e.basic)+' + allowances '+npr(e.allowances)+' · '
+   +(e.scheme==="ssf"?"SSF":"PF"+(e.citPercent?" + CIT "+e.citPercent+"%":""))+' · PAN '+esc(e.pan||"—")+'</div>'
+   +'<div class="muted small">Leave — home '+e.homeBalance+' days · sick '+e.sickBalance+' days'
+   +(e.joinDate?' · joined '+esc(adToBs(e.joinDate).label):"")
+   +(e.contractEnd?' · contract ends '+esc(adToBs(e.contractEnd).label):"")+'</div></div>'
+   +'<div class="right"><div class="muted small">Net / month</div><div class="num" style="font-weight:900;font-size:18px">'
+   +(line?npr(line.net):"—")+'</div></div></div>'
+   +'<div class="actions">'
+   +(line&&can("payroll")?'<button type="button" class="btn small" data-act="payslip" data-id="'+e.id+'">Payslip</button>':"")
+   +(can("editPeople")?'<button type="button" class="btn small" data-act="edit-emp" data-id="'+e.id+'">Edit</button>':"")
+   +'<button type="button" class="btn small" data-act="self-as" data-id="'+e.id+'">View as employee</button>'
+   +'</div></li>'}).join("")+'</ul>';
+ if(!filtered.length)html+='<p class="empty">No employees match. Clear the search or add an employee.</p>';
+ return html}
+function viewSelf(lines){
+ var emps=visibleEmployees();
+ if(!emps.length)return pageHead("Employee self-service","")+ '<p class="empty">No employees in this branch yet.</p>';
+ if(!ui.selfId||!empById(ui.selfId))ui.selfId=emps[0].id;
+ var e=empById(ui.selfId),line=lines.filter(function(l){return l.employeeId===e.id})[0]
+  ||calcLine(e,D().settings,0);
+ var myLeaves=D().leaves.filter(function(l){return l.employeeId===e.id});
+ var t=today(),att=D().attendance.filter(function(a){return a.date===t&&a.employeeId===e.id})[0];
+ var html=pageHead("Employee self-service","Demo preview of what an employee sees for their own record. "
+  +"In production each employee would sign in with their own account.");
+ html+='<div class="toolbar"><label class="f" for="self-select" style="margin:0">Viewing as</label>'
+  +'<select class="input" id="self-select" style="flex:none">'
+  +emps.map(function(x){return '<option value="'+x.id+'"'+(x.id===e.id?" selected":"")+'>'+esc(x.name)+' — '+esc(x.role)+'</option>'}).join("")
+  +'</select></div>';
+ html+='<div class="grid g3">'
+  +'<section class="card"><div class="flex"><span class="avatar" aria-hidden="true">'+esc(initials(e.name))+'</span>'
+  +'<div class="grow"><div class="bold">'+esc(e.name)+'</div><div class="muted small">'+esc(e.role)+' · '+esc(e.department)+'<br>'+esc(e.branch)
+  +(e.joinDate?'<br>Joined '+esc(adToBs(e.joinDate).label):"")+'</div></div></div></section>'
+  +'<section class="card kpi"><span class="k-label">Leave balance</span><div class="k-val num">'+e.homeBalance+' <span class="muted" style="font-size:14px">home days</span></div>'
+  +'<span class="muted small">'+e.sickBalance+' sick days remaining</span>'
+  +'<div class="actions"><button type="button" class="btn primary small" data-act="apply-leave" data-id="'+e.id+'">Apply leave</button></div></section>'
+  +'<section class="card kpi"><span class="k-label">Net pay · '+esc(periodLabel())+'</span><div class="k-val num">'+npr(line.net)+'</div>'
+  +'<span class="muted small">Gross '+npr(line.gross)+' · TDS '+npr(line.tds)+'</span>'
+  +'<div class="actions"><button type="button" class="btn small" data-act="payslip" data-id="'+e.id+'">My payslip</button></div></section></div>';
+ html+='<section class="card" style="margin-top:16px"><h2>Today · '+esc(adToBs(t).label)+'</h2>'
+  +'<p class="muted small" style="margin:0 0 4px">Status: <b>'+esc(att?ATT_LABEL[att.status]:"Not marked")+'</b>. '
+  +'Saturday is the usual weekly holiday in Nepal.</p><div class="att-btns" role="group" aria-label="Mark my attendance today">'
+  +["present","wfh","half","leave","absent"].map(function(s){
+    return '<button type="button" data-act="mark" data-id="'+e.id+'" data-status="'+s+'" aria-pressed="'+(att&&att.status===s)+'"'
+     +(att&&att.status===s?' class="on'+(s==="absent"?" absent":"")+'"':"")+'>'+ATT_LABEL[s]+'</button>'}).join("")
+  +'</div></section>';
+ html+='<section style="margin-top:22px"><h2>My leave requests</h2>'
+  +(myLeaves.length?'<ul class="rows">'+myLeaves.map(function(l){return leaveRow(l,false)}).join("")+'</ul>'
+   :'<p class="empty">No leave requests yet. Use Apply leave above.</p>')+'</section>';
+ return html}
+// ---------- Views: attendance / leave / payroll ----------
 function viewAttendance(){
-  var day = ui.attDate || state.today;
-  var map = {};
-  state.attendance.forEach(function(a){ if(a.date===day) map[a.employeeId]=a.status; });
-  var html = '<section aria-label="Attendance"><div class="toolbar"><h2>Attendance</h2>'
-    + '<input type="date" class="input" id="att-date" aria-label="Attendance date" value="'+esc(day)+'" max="'+esc(state.today)+'" style="width:auto;flex:none">'
-    + '<span class="muted">'+esc(adToBs(day).label)+'</span>'
-    + '<button type="button" class="btn small" data-act="mark-all">Mark unmarked present</button></div>'
-    + '<p class="muted" style="margin:6px 0 0">Saturday is the usual weekly holiday in Nepal. Absent days in the last 30 days deduct from payroll (gross ÷ 30 per day).</p>'
-    + '<ul class="rows">' + state.employees.map(function(e){
-        var cur = map[e.id];
-        return '<li class="card" style="padding:12px"><div class="flex" style="align-items:center">'
-          + '<span class="avatar sm" aria-hidden="true">'+esc(initials(e.name))+'</span>'
-          + '<div class="grow"><div class="bold">'+esc(e.name)+'</div>'
-          + '<div class="muted" style="font-size:12px">'+esc(e.department)+' · '+(cur?ATT_LABEL[cur]:"Not marked")+'</div></div></div>'
-          + '<div class="att-btns" role="group" aria-label="Mark '+esc(e.name)+'">'
-          + ["present","wfh","half","leave","absent"].map(function(s){
-              return '<button type="button" data-act="mark" data-id="'+e.id+'" data-status="'+s+'" aria-pressed="'+(cur===s)+'"'
-                + (cur===s?' class="on'+(s==="absent"?" absent":"")+'"':"") + '>'+ATT_LABEL[s]+'</button>';
-            }).join("")
-          + '</div></li>';
-      }).join("") + '</ul></section>';
-  return html;
-}
-
-function viewPayroll(lines, tot){
-  var s = state.settings;
-  var html = '<section aria-label="Payroll"><div class="card">'
-    + '<h2>Payroll · '+esc(periodLabel())+'</h2>'
-    + '<p class="muted" style="margin:4px 0 0">SSF '+s.ssfEmployeePct+'% employee + '+s.ssfEmployerPct+'% employer on contribution base '
-    + '(basic, minimum 60% of total pay) · PF 10% + 10% alternative · Income tax FY 2083/84 slabs, 1% first band '
-    + 'waived for SSF members. <strong>Demo estimate — verify before paying.</strong></p>'
-    + '<div class="grid4 num" style="margin-top:12px">'
-    + '<div class="tile"><p class="muted">Gross</p><b>'+npr(tot.gross)+'</b></div>'
-    + '<div class="tile"><p class="muted">Net payable</p><b style="color:var(--accent)">'+npr(tot.net)+'</b></div>'
-    + '<div class="tile"><p class="muted">TDS</p><b>'+npr(tot.tds)+'</b></div>'
-    + '<div class="tile"><p class="muted">Employer cost</p><b>'+npr(tot.employerCost)+'</b></div></div>'
-    + '<div class="actions"><button type="button" class="btn primary wide" data-act="run-payroll">Run &amp; save payroll for '+esc(periodLabel())+'</button></div>';
-  if(state.runs.length){
-    html += '<ul class="num muted" style="list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px">'
-      + state.runs.map(function(r){
-          return '<li>✓ '+esc(r.periodLabel)+' — net '+npr(r.totalNet)+' · gross '+npr(r.totalGross)+' · TDS '+npr(r.totalTds)+' · saved '+esc(r.savedOn)+'</li>';
-        }).join("") + '</ul>';
-  }
-  html += '</div><ul class="rows">' + lines.map(function(l){
-      return '<li class="card"><div class="flex" style="flex-wrap:wrap"><div class="grow">'
-        + '<div class="bold">'+esc(l.name)+' '+pill("dim", l.scheme==="ssf"?"SSF":"PF/CIT")+'</div>'
-        + '<div class="num muted" style="margin-top:4px">Basic '+npr(l.basic)+' + allow. '+npr(l.allowances)
-        + (l.festival?' + festival '+npr(l.festival):'')+' = gross '+npr(l.gross)+'</div>'
-        + '<div class="num muted">− '+(l.scheme==="ssf"?"SSF":"PF")+' '+npr(l.employeeContribution)
-        + (l.cit?' − CIT '+npr(l.cit):'')+' − TDS '+npr(l.tds)
-        + (l.absentDeduction?' − absent '+l.absentDays+'d '+npr(l.absentDeduction):'')+'</div></div>'
-        + '<div class="right"><div class="muted" style="font-size:12px">Net pay</div>'
-        + '<div class="num" style="font-size:18px;font-weight:900">'+npr(l.net)+'</div>'
-        + '<button type="button" class="btn small" data-act="payslip" data-id="'+l.employeeId+'" style="margin-top:4px">Payslip</button></div></div></li>';
-    }).join("") + '</ul>';
-
-  html += '<form class="card" id="settings-form" style="margin-top:20px"><h2 style="font-size:16px">Payroll settings</h2>'
-    + '<div style="display:grid;gap:12px;margin-top:12px">'
-    + '<div><label class="f" for="set-company">Company name (on payslip)</label>'
-    + '<input class="input" id="set-company" value="'+esc(s.companyName)+'"></div>'
-    + '<div class="cols2"><div><label class="f" for="set-ssf-emp">SSF employee %</label>'
-    + '<input class="input" id="set-ssf-emp" inputmode="decimal" value="'+s.ssfEmployeePct+'"></div>'
-    + '<div><label class="f" for="set-ssf-er">SSF employer %</label>'
-    + '<input class="input" id="set-ssf-er" inputmode="decimal" value="'+s.ssfEmployerPct+'"></div></div>'
-    + '<label class="check"><input type="checkbox" id="set-festival"'+(s.includeFestival?" checked":"")+'>'
-    + 'Add festival allowance this month (1 month basic, e.g. Dashain)</label></div>'
-    + '<button type="submit" class="btn primary" style="margin-top:12px">Save &amp; recalculate</button>'
-    + '<p class="muted" style="font-size:12px;margin:8px 0 0">Tax slabs FY 2083/84: 1% up to रू 10,00,000 (0% for SSF), 10% to 15 lakh, 20% to 25 lakh, 27% to 40 lakh, 29% above. Retirement deduction capped at lower of रू 5,00,000 or ⅓ of assessable income.</p></form>';
-  return html + '</section>';
-}
-
-// ---------- Sheets (employee / leave / payslip) ----------
-function sheetShell(title, body){
-  return '<div class="sheet-wrap" data-act="sheet-backdrop"><div class="sheet" role="dialog" aria-label="'+esc(title)+'">'
-    + '<div class="sheet-head"><h2>'+esc(title)+'</h2>'
-    + '<button type="button" class="close" data-act="close-sheet" aria-label="Close">✕</button></div>'
-    + body + '</div></div>';
-}
+ var day=ui.attDate||today(),map={};
+ D().attendance.forEach(function(a){if(a.date===day)map[a.employeeId]=a.status});
+ var html=pageHead("Attendance","Saturday is the usual weekly holiday in Nepal. "
+  +"Absent days in the last 30 days deduct from payroll (gross ÷ 30 per day).");
+ html+='<div class="toolbar"><input type="date" class="input" id="att-date" aria-label="Attendance date" value="'+esc(day)+'" max="'+esc(today())+'" style="flex:none">'
+  +'<span class="muted">'+esc(adToBs(day).label)+'</span>'
+  +'<button type="button" class="btn" data-act="mark-all">Mark unmarked present</button>'
+  +'<button type="button" class="btn" data-act="export-att">Export CSV</button></div>';
+ html+='<ul class="rows">'+visibleEmployees().map(function(e){
+  var cur=map[e.id];
+  return '<li class="card" style="padding:14px"><div class="flex" style="align-items:center">'
+   +'<span class="avatar sm" aria-hidden="true">'+esc(initials(e.name))+'</span>'
+   +'<div class="grow"><div class="bold">'+esc(e.name)+'</div>'
+   +'<div class="muted small">'+esc(e.department)+' · '+esc(e.branch)+' · '+(cur?ATT_LABEL[cur]:"Not marked")+'</div></div></div>'
+   +'<div class="att-btns" role="group" aria-label="Mark '+esc(e.name)+'">'
+   +["present","wfh","half","leave","absent"].map(function(s){
+     return '<button type="button" data-act="mark" data-id="'+e.id+'" data-status="'+s+'" aria-pressed="'+(cur===s)+'"'
+      +(cur===s?' class="on'+(s==="absent"?" absent":"")+'"':"")+'>'+ATT_LABEL[s]+'</button>'}).join("")
+   +'</div></li>'}).join("")+'</ul>';
+ if(!visibleEmployees().length)html+='<p class="empty">No employees in this branch.</p>';
+ return html}
+function viewLeave(){
+ var sorted=D().leaves.slice().sort(function(a,b){
+  return(a.status==="pending"?0:1)-(b.status==="pending"?0:1)||b.id-a.id});
+ var html=pageHead("Leave management","Labour Act 2074 guide: home leave 1 day per 20 days worked, "
+  +"sick leave 12 days/year, 13 festival/public holidays, maternity 98 days, paternity 15 days, mourning 13 days. "
+  +"Demo — verify your office policy. Approval workflow: employee applies → manager/HR approves → balance updates.");
+ html+='<div class="toolbar"><button type="button" class="btn primary" data-act="apply-leave">Apply leave</button>'
+  +'<button type="button" class="btn" data-act="export-leave">Export CSV</button>'
+  +(can("approveLeave")?pill("green","You can approve as "+ui.role):pill("amber","Role "+ui.role+" cannot approve — switch role to preview approvals"))
+  +'</div><ul class="rows">'+sorted.map(function(l){return leaveRow(l,false)}).join("")+'</ul>';
+ if(!sorted.length)html+='<p class="empty">No leave requests yet.</p>';
+ return html}
+function viewPayroll(lines,tot){
+ if(!can("payroll"))return pageHead("Payroll","")
+  +'<section class="card"><h2>Restricted in this role preview</h2>'
+  +'<p class="muted">Payroll is visible to Admin, HR Manager and Finance roles. You are previewing as <b>'+esc(ui.role)
+  +'</b>. Switch the role in the top bar to continue. In production this is enforced by server-side permissions, '
+  +'not just hidden buttons.</p></section>';
+ var s=D().settings;
+ var html=pageHead("Payroll · "+periodLabel(),
+  "SSF "+s.ssfEmployeePct+"% employee + "+s.ssfEmployerPct+"% employer on contribution base (basic, minimum 60% of total pay) · "
+  +"PF 10% + 10% with optional CIT · Income tax FY 2083/84 slabs, 1% first band waived for SSF members · "
+  +"Festival allowance (e.g. Dashain) = 1 month basic when enabled. <b>Demo estimate — verify before paying.</b>");
+ html+='<div class="grid g4 num">'
+  +'<section class="card kpi"><span class="k-label">Gross</span><div class="k-val">'+npr(tot.gross)+'</div></section>'
+  +'<section class="card kpi"><span class="k-label">Net payable</span><div class="k-val" style="color:var(--blue)">'+npr(tot.net)+'</div></section>'
+  +'<section class="card kpi"><span class="k-label">TDS to IRD</span><div class="k-val">'+npr(tot.tds)+'</div></section>'
+  +'<section class="card kpi"><span class="k-label">Employer cost</span><div class="k-val">'+npr(tot.employerCost)+'</div></section></div>';
+ html+='<div class="actions"><button type="button" class="btn primary" data-act="run-payroll">Run &amp; save payroll for '+esc(periodLabel())+'</button>'
+  +'<button type="button" class="btn" data-act="export-payroll">Export payroll CSV</button>'
+  +'<button type="button" class="btn" data-act="export-bank">Export bank transfer CSV</button></div>';
+ if(D().runs.length)html+='<ul class="num muted small" style="list-style:none;margin:14px 0 0;padding:0;display:grid;gap:5px">'
+  +D().runs.map(function(r){return '<li>✓ '+esc(r.periodLabel)+' — net '+npr(r.totalNet)+' · gross '+npr(r.totalGross)
+   +' · TDS '+npr(r.totalTds)+' · saved '+esc(adToBs(r.savedOn).label)+' ('+esc(r.savedOn)+' AD) · by '+esc(r.by||"Admin")+'</li>'}).join("")+'</ul>';
+ html+='<ul class="rows" style="margin-top:18px">'+lines.map(function(l){
+  return '<li class="card"><div class="flex" style="flex-wrap:wrap"><div class="grow">'
+   +'<div class="bold">'+esc(l.name)+' '+pill("dim",l.scheme==="ssf"?"SSF":"PF/CIT")+' <span class="muted small">'+esc(l.branch)+'</span></div>'
+   +'<div class="num muted small" style="margin-top:4px">Basic '+npr(l.basic)+' + allowances '+npr(l.allowances)
+   +(l.festival?' + festival '+npr(l.festival):"")+' = gross '+npr(l.gross)+'</div>'
+   +'<div class="num muted small">− '+(l.scheme==="ssf"?"SSF":"PF")+' '+npr(l.employeeContribution)
+   +(l.cit?' − CIT '+npr(l.cit):"")+' − TDS '+npr(l.tds)
+   +(l.absentDeduction?' − absent '+l.absentDays+'d '+npr(l.absentDeduction):"")+'</div></div>'
+   +'<div class="right"><div class="muted small">Net pay</div><div class="num" style="font-size:19px;font-weight:900">'+npr(l.net)+'</div>'
+   +'<button type="button" class="btn small" data-act="payslip" data-id="'+l.employeeId+'" style="margin-top:5px">Payslip</button></div></div></li>'}).join("")+'</ul>';
+ if(!lines.length)html+='<p class="empty">No employees in this branch to pay.</p>';
+ var slabsText=(s.taxSlabs||[]).map(function(b){return b[0]+":"+b[1]}).join(", ");
+ html+='<form class="card" id="settings-form" style="margin-top:22px"><h2>Payroll settings</h2>'
+  +'<div class="grid" style="gap:12px"><div><label class="f" for="set-company">Company name (on payslip)</label>'
+  +'<input class="input" id="set-company" value="'+esc(s.companyName)+'"></div>'
+  +'<div class="cols2"><div><label class="f" for="set-pan">Company PAN</label>'
+  +'<input class="input" id="set-pan" value="'+esc(s.companyPan||"")+'"></div>'
+  +'<div><label class="f" for="set-fy">Fiscal year</label>'
+  +'<input class="input" id="set-fy" value="'+esc(fiscalYear(today()))+'" readonly></div></div>'
+  +'<div class="cols2"><div><label class="f" for="set-ssf-emp">SSF employee %</label>'
+  +'<input class="input" id="set-ssf-emp" inputmode="decimal" value="'+s.ssfEmployeePct+'"></div>'
+  +'<div><label class="f" for="set-ssf-er">SSF employer %</label>'
+  +'<input class="input" id="set-ssf-er" inputmode="decimal" value="'+s.ssfEmployerPct+'"></div></div>'
+  +'<div><label class="f" for="set-slabs">Income tax slabs — width:rate% pairs, last width 0 = above (FY 2083/84 default)</label>'
+  +'<input class="input" id="set-slabs" value="'+esc(slabsText)+'">'
+  +'<p class="muted small" style="margin:5px 0 0">Default: 1000000:1, 500000:10, 1000000:20, 1500000:27, 0:29 — '
+  +'1% up to रू 10,00,000 (0% for SSF members), 10% to 15 lakh, 20% to 25 lakh, 27% to 40 lakh, 29% above. '
+  +'Retirement deduction capped at lower of रू 5,00,000 or ⅓ of assessable income.</p></div>'
+  +'<label class="check"><input type="checkbox" id="set-festival"'+(s.includeFestival?" checked":"")+'>'
+  +'Add festival allowance this month (1 month basic, e.g. Dashain)</label></div>'
+  +'<button type="submit" class="btn primary" style="margin-top:12px">Save &amp; recalculate</button>'
+  +'<p class="err" id="set-err" role="alert" hidden style="margin-top:8px"></p></form>';
+ return html}
+// ---------- Views: recruitment / performance / expenses / assets / documents ----------
+var STAGES=["Applied","Screening","Interview","Offer","Hired","Rejected"];
+function viewRecruitment(){
+ var html=pageHead("Recruitment","Candidate pipeline. Advancing a candidate to Hired creates an employee record "
+  +"(basic salary to be set in Employees).");
+ html+='<div class="toolbar">'+(can("recruit")?'<button type="button" class="btn primary" data-act="add-candidate">+ Add candidate</button>'
+  :pill("dim","View only for role: "+ui.role))
+  +'<button type="button" class="btn" data-act="export-candidates">Export CSV</button></div>';
+ html+='<div class="card tblwrap"><table class="resp"><thead><tr><th>Candidate</th><th>Role</th><th>Source</th><th>Applied</th><th>Stage</th><th>Actions</th></tr></thead><tbody>'
+  +D().candidates.map(function(c){
+   var idx=STAGES.indexOf(c.stage);
+   return '<tr><td data-l="Candidate"><b>'+esc(c.name)+'</b></td><td data-l="Role">'+esc(c.role)+'</td>'
+    +'<td data-l="Source">'+esc(c.source)+'</td><td data-l="Applied">'+esc(adToBs(c.applied).label)+'</td>'
+    +'<td data-l="Stage">'+pill(c.stage==="Hired"?"green":c.stage==="Rejected"?"red":"blue",c.stage)+'</td>'
+    +'<td data-l="Actions">'+(can("recruit")&&c.stage!=="Hired"&&c.stage!=="Rejected"
+      ?'<button type="button" class="btn small" data-act="cand-advance" data-id="'+c.id+'">Move to '+esc(STAGES[idx+1]||"Hired")+'</button> '
+       +'<button type="button" class="btn small danger" data-act="cand-reject" data-id="'+c.id+'">Reject</button>'
+      :'<span class="muted small">—</span>')+'</td></tr>'}).join("")
+  +'</tbody></table></div>';
+ if(!D().candidates.length)html+='<p class="empty">No candidates yet.</p>';
+ return html}
+function viewPerformance(){
+ var html=pageHead("Performance","Review cycles with 1–5 ratings. Employee lifecycle: hire → onboard → review → promote/transfer → exit (demo records).");
+ html+='<div class="toolbar"><button type="button" class="btn primary" data-act="add-review">+ Add review</button>'
+  +'<button type="button" class="btn" data-act="export-reviews">Export CSV</button></div>';
+ html+='<ul class="rows">'+D().reviews.slice().reverse().map(function(r){
+  var e=empById(r.employeeId);
+  return '<li class="card"><div class="flex"><span class="avatar sm" aria-hidden="true">'+esc(initials(e?e.name:"?"))+'</span>'
+   +'<div class="grow"><div class="bold">'+esc(e?e.name:"Former employee")+' <span aria-label="Rating '+r.rating+' of 5">'
+   +"★".repeat(r.rating)+'<span class="muted">'+"★".repeat(5-r.rating)+'</span></span></div>'
+   +'<div class="muted small">'+esc(r.period)+'</div><p class="small" style="margin:6px 0 0">'+esc(r.note)+'</p></div>'
+   +'<button type="button" class="btn small danger" data-act="del-review" data-id="'+r.id+'">Delete</button></div></li>'}).join("")+'</ul>';
+ if(!D().reviews.length)html+='<p class="empty">No reviews yet.</p>';
+ return html}
+function viewExpenses(){
+ var totalApproved=D().expenses.filter(function(x){return x.status==="approved"})
+  .reduce(function(a,x){return a+x.amount},0);
+ var html=pageHead("Expense management","Submit → approve (Finance/Manager/Admin) → reimburse with payroll. "
+  +"Approved total so far: <b class='num'>"+npr(totalApproved)+"</b>.");
+ html+='<div class="toolbar"><button type="button" class="btn primary" data-act="add-expense">+ Submit expense</button>'
+  +'<button type="button" class="btn" data-act="export-expenses">Export CSV</button></div>';
+ html+='<ul class="rows">'+D().expenses.slice().reverse().map(function(x){
+  var e=empById(x.employeeId);
+  return '<li class="card" style="padding:14px"><div class="flex" style="align-items:center;flex-wrap:wrap">'
+   +'<div class="grow"><div class="bold">'+esc(e?e.name:"Employee")+' · '+esc(x.category)+' · <span class="num">'+npr(x.amount)+'</span></div>'
+   +'<div class="muted small">'+esc(adToBs(x.date).label)+' · '+esc(x.note)+'</div></div>'
+   +(x.status==="pending"
+     ?(can("approveExpense")
+       ?'<button type="button" class="btn green small" data-act="exp-decide" data-id="'+x.id+'" data-decision="approved">Approve</button>'
+        +'<button type="button" class="btn small" data-act="exp-decide" data-id="'+x.id+'" data-decision="rejected">Reject</button>'
+       :pill("amber","pending"))
+     :pill(x.status==="approved"?"green":"red",x.status))
+   +'</div></li>'}).join("")+'</ul>';
+ if(!D().expenses.length)html+='<p class="empty">No expenses yet.</p>';
+ return html}
+function viewAssets(){
+ var html=pageHead("Asset management","Laptops, monitors, phones and SIMs issued to employees.");
+ html+='<div class="toolbar"><button type="button" class="btn primary" data-act="add-asset">+ Add asset</button>'
+  +'<button type="button" class="btn" data-act="export-assets">Export CSV</button></div>';
+ html+='<div class="card tblwrap"><table class="resp"><thead><tr><th>Asset</th><th>Tag</th><th>Assigned to</th><th>Status</th><th>Actions</th></tr></thead><tbody>'
+  +D().assets.map(function(a){
+   var e=a.assignedTo?empById(a.assignedTo):null;
+   return '<tr><td data-l="Asset"><b>'+esc(a.name)+'</b></td><td data-l="Tag">'+esc(a.tag)+'</td>'
+    +'<td data-l="Assigned to">'+esc(e?e.name:"—")+'</td>'
+    +'<td data-l="Status">'+pill(a.status==="Assigned"?"blue":"green",a.status)+'</td>'
+    +'<td data-l="Actions">'+(a.status==="Assigned"
+      ?'<button type="button" class="btn small" data-act="asset-return" data-id="'+a.id+'">Return</button>'
+      :'<button type="button" class="btn small" data-act="asset-assign" data-id="'+a.id+'">Assign…</button>')
+    +' <button type="button" class="btn small danger" data-act="del-asset" data-id="'+a.id+'">Delete</button></td></tr>'}).join("")
+  +'</tbody></table></div>';
+ if(!D().assets.length)html+='<p class="empty">No assets yet.</p>';
+ return html}
+function viewDocuments(){
+ var t=today();
+ var html=pageHead("Document management","Company and employee document register with expiry alerts (45 days). "
+  +"This demo stores document details only — production would store encrypted files with access control.");
+ html+='<div class="toolbar"><button type="button" class="btn primary" data-act="add-doc">+ Add document</button>'
+  +'<button type="button" class="btn" data-act="export-docs">Export CSV</button></div>';
+ html+='<ul class="rows">'+D().documents.map(function(doc){
+  var d=doc.expiry?daysBetween(t,doc.expiry):null;
+  return '<li class="card" style="padding:14px"><div class="flex" style="align-items:center;flex-wrap:wrap">'
+   +'<span aria-hidden="true" style="font-size:22px">🗂</span><div class="grow">'
+   +'<div class="bold">'+esc(doc.name)+'</div><div class="muted small">'+esc(doc.type)+' · '+esc(doc.owner)
+   +(doc.expiry?' · expires '+esc(adToBs(doc.expiry).label)+' ('+esc(doc.expiry)+' AD)':"")+'</div></div>'
+   +(d!==null&&d<0?pill("red","Expired"):d!==null&&d<=45?pill("amber","Expires in "+d+"d"):pill("green","Valid"))
+   +'<button type="button" class="btn small danger" data-act="del-doc" data-id="'+doc.id+'">Delete</button>'
+   +'</div></li>'}).join("")+'</ul>';
+ if(!D().documents.length)html+='<p class="empty">No documents registered yet.</p>';
+ return html}
+// ---------- Views: reports / assistant / settings / deployment ----------
+function viewReports(lines,tot){
+ var html=pageHead("Reports & analytics","Live from the demo data in this browser. Every report exports to CSV "
+  +"(opens in Excel / Google Sheets).");
+ var byDept={},byBranch={},schemeCount={ssf:0,pf:0};
+ lines.forEach(function(l){
+  byDept[l.department]=(byDept[l.department]||0)+l.net;
+  byBranch[l.branch]=(byBranch[l.branch]||0)+l.net;schemeCount[l.scheme]++});
+ function bars(obj,title){
+  var keys=Object.keys(obj),max=Math.max.apply(null,[1].concat(keys.map(function(k){return obj[k]})));
+  return '<section class="card"><h2>'+esc(title)+'</h2>'
+   +(keys.length?keys.map(function(k){
+     return '<div class="bar-row"><div class="bar-head"><span class="bold">'+esc(k)+'</span>'
+      +'<span class="num bold">'+npr(obj[k])+'</span></div>'
+      +'<div class="bar"><i style="width:'+Math.round(obj[k]/max*100)+'%"></i></div></div>'}).join("")
+    :'<p class="empty">No data.</p>')+'</section>'}
+ html+='<div class="grid g4 num">'
+  +'<section class="card kpi"><span class="k-label">Headcount</span><div class="k-val">'+visibleEmployees().length+'</div>'
+  +'<span class="muted small">SSF '+schemeCount.ssf+' · PF '+schemeCount.pf+'</span></section>'
+  +'<section class="card kpi"><span class="k-label">Monthly gross</span><div class="k-val">'+npr(tot.gross)+'</div></section>'
+  +'<section class="card kpi"><span class="k-label">Monthly TDS</span><div class="k-val">'+npr(tot.tds)+'</div></section>'
+  +'<section class="card kpi"><span class="k-label">Employer SSF/PF</span><div class="k-val">'+npr(tot.employerContribution)+'</div></section></div>';
+ html+='<div class="grid g2" style="margin-top:16px">'+bars(byDept,"Net payroll by department")
+  +bars(byBranch,"Net payroll by branch")+'</div>';
+ html+='<section class="card" style="margin-top:16px"><h2>Export centre</h2>'
+  +'<p class="muted small" style="margin-top:0">CSV files download to your device. Payroll and bank files respect the current branch filter.</p>'
+  +'<div class="actions" style="margin-top:0">'
+  +'<button type="button" class="btn" data-act="export-emp">Employees</button>'
+  +'<button type="button" class="btn" data-act="export-payroll">Payroll</button>'
+  +'<button type="button" class="btn" data-act="export-bank">Bank transfer</button>'
+  +'<button type="button" class="btn" data-act="export-att">Attendance (today)</button>'
+  +'<button type="button" class="btn" data-act="export-leave">Leave</button>'
+  +'<button type="button" class="btn" data-act="export-expenses">Expenses</button>'
+  +'<button type="button" class="btn" data-act="export-assets">Assets</button>'
+  +'<button type="button" class="btn" data-act="export-candidates">Candidates</button>'
+  +'</div></section>';
+ html+='<section class="card" style="margin-top:16px"><h2>Saved payroll runs</h2>'
+  +(D().runs.length?'<div class="tblwrap"><table class="resp"><thead><tr><th>Period</th><th>Net</th><th>Gross</th><th>TDS</th><th>Saved</th></tr></thead><tbody>'
+    +D().runs.map(function(r){return '<tr><td data-l="Period"><b>'+esc(r.periodLabel)+'</b></td>'
+     +'<td data-l="Net" class="num">'+npr(r.totalNet)+'</td><td data-l="Gross" class="num">'+npr(r.totalGross)+'</td>'
+     +'<td data-l="TDS" class="num">'+npr(r.totalTds)+'</td><td data-l="Saved">'+esc(adToBs(r.savedOn).label)+'</td></tr>'}).join("")
+    +'</tbody></table></div>'
+   :'<p class="empty">No payroll runs saved yet — run payroll from the Payroll tab.</p>')+'</section>';
+ return html}
+function assistantAnswer(q){
+ var s=q.toLowerCase(),lines=payrollLines(),tot=totals(lines);
+ var pending=D().leaves.filter(function(l){return l.status==="pending"});
+ if(/payroll|salary|net pay|total pay/.test(s))
+  return "For "+periodLabel()+", net salary payable is "+npr(tot.net)+" (gross "+npr(tot.gross)
+   +", TDS "+npr(tot.tds)+", employer cost "+npr(tot.employerCost)+") for "+lines.length
+   +" employee(s) in the current branch filter. Open Payroll for the breakdown.";
+ if(/pending|approval|approve/.test(s)){
+  var exp=D().expenses.filter(function(x){return x.status==="pending"}).length;
+  return "Waiting for approval: "+pending.length+" leave request(s) and "+exp+" expense(s). "
+   +(pending.length?"Leave: "+pending.map(function(l){var e=empById(l.employeeId);
+     return(e?e.name:"Employee")+" ("+(LEAVE_LABEL[l.type]||l.type)+", "+l.days+"d)"}).join(", ")+".":"")}
+ if(/leave balance|balance/.test(s)){
+  var found=D().employees.filter(function(e){return s.indexOf(e.name.split(" ")[0].toLowerCase())>=0})[0];
+  if(found)return found.name+" has "+found.homeBalance+" home-leave days and "+found.sickBalance+" sick-leave days remaining.";
+  return "Ask with a first name, e.g. “What is Priya's leave balance?” — or open Self-service to see balances."}
+ if(/ssf|social security/.test(s))
+  return "SSF in this demo: employee "+D().settings.ssfEmployeePct+"% + employer "+D().settings.ssfEmployerPct
+   +"% of the contribution base (basic salary, minimum 60% of total pay). SSF members also get the 1% first income-tax band waived. Verify current rates with SSF Nepal before real payroll.";
+ if(/tax|tds|ird/.test(s))
+  return "Income tax FY 2083/84 slabs used here: 1% up to रू 10,00,000 (0% for SSF members), 10% to 15 lakh, "
+   +"20% to 25 lakh, 27% to 40 lakh, 29% above. Retirement contributions are deductible up to the lower of रू 5,00,000 or ⅓ of assessable income. Slabs are configurable in Payroll settings.";
+ if(/holiday|dashain|tihar/.test(s)){
+  var up=D().holidays.filter(function(h){return h.date>=today()}).sort(function(a,b){return a.date<b.date?-1:1});
+  return up.length?"Upcoming holidays: "+up.map(function(h){return h.name+" — "+adToBs(h.date).label}).join("; ")+"."
+   :"No upcoming holidays are listed. Add them in Settings."}
+ if(/contract|expir/.test(s)){
+  var ex=D().employees.filter(function(e){return e.contractEnd&&daysBetween(today(),e.contractEnd)>=0&&daysBetween(today(),e.contractEnd)<=45});
+  return ex.length?"Contracts expiring within 45 days: "+ex.map(function(e){
+   return e.name+" ("+adToBs(e.contractEnd).label+")"}).join(", ")+"."
+   :"No contracts expire in the next 45 days."}
+ if(/how many|headcount|employees/.test(s))
+  return D().settings.companyName+" has "+D().employees.length+" employee(s) across "
+   +D().branches.join(" and ")+". Current branch filter shows "+visibleEmployees().length+".";
+ if(/bs|bikram|nepali date|today/.test(s))
+  return "Today is "+adToBs(today()).label+" ("+today()+" AD), fiscal year "+fiscalYear(today())+".";
+ if(/festival|allowance|dashain bonus/.test(s))
+  return "Festival allowance in this demo equals 1 month of basic salary, added in the month you enable it under Payroll settings (commonly paid before Dashain).";
+ return "I can answer demo questions about payroll totals, pending approvals, leave balances (with a first name), "
+  +"SSF, income tax/TDS, holidays, contract expiry, headcount and today's BS date. Try one of the suggestions below."}
+function viewAssistant(){
+ var html=pageHead("AI HR Assistant","Demo assistant — rule-based answers from this demo's data, running entirely "
+  +"in your browser. It is <b>not</b> a real AI model and sends nothing to a server. Production could connect a real "
+  +"AI provider behind authentication, with employee data protected.");
+ html+='<section class="card"><div class="chatlog" aria-live="polite">'
+  +(ui.chat.length?ui.chat.map(function(m){
+    return '<div class="msg '+(m.who==="me"?"me":"bot")+'">'+esc(m.text)+'</div>'}).join("")
+   :'<div class="msg bot">Namaste! Ask me about payroll, pending approvals, leave balances, SSF, tax, holidays or contract expiry.</div>')
+  +'</div><div class="chips">'
+  +["What is this month's payroll total?","What is pending approval?","Explain SSF","Upcoming holidays","Contracts expiring soon?","Today's BS date"]
+   .map(function(q){return '<button type="button" data-act="ask" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join("")
+  +'</div><form id="chat-form" class="toolbar" style="margin:0">'
+  +'<input class="input" id="chat-input" aria-label="Ask the demo assistant" placeholder="Ask about payroll, leave, SSF, tax…">'
+  +'<button type="submit" class="btn primary">Ask</button></form></section>';
+ return html}
+function viewSettings(){
+ var s=D().settings;
+ var html=pageHead("Settings","Company profile, branches and public holidays for the selected demo company. "
+  +"Payroll rates and tax slabs live in Payroll settings.");
+ html+='<form class="card" id="company-form"><h2>Company</h2><div class="grid" style="gap:12px">'
+  +'<div><label class="f" for="co-name">Company name</label><input class="input" id="co-name" value="'+esc(s.companyName)+'"></div>'
+  +'<div class="cols2"><div><label class="f" for="co-pan">Company PAN</label><input class="input" id="co-pan" value="'+esc(s.companyPan||"")+'"></div>'
+  +'<div><label class="f" for="co-fy">Fiscal year (auto)</label><input class="input" id="co-fy" value="'+esc(fiscalYear(today()))+'" readonly></div></div>'
+  +'<div><label class="f" for="co-branches">Branches (comma separated)</label>'
+  +'<input class="input" id="co-branches" value="'+esc(D().branches.join(", "))+'">'
+  +'<p class="muted small" style="margin:5px 0 0">Multi-company: switch datasets in the top bar — each demo company keeps its own employees, payroll and records. Production would isolate companies server-side per tenant.</p></div>'
+  +'</div><button type="submit" class="btn primary" style="margin-top:12px"'+(can("settings")?"":" disabled")+'>Save company</button>'
+  +(can("settings")?"":' <span class="muted small">Only Admin can change settings in this role preview.</span>')
+  +'</form>';
+ html+='<section class="card" style="margin-top:16px"><h2>Public holidays</h2>'
+  +'<ul class="rows">'+D().holidays.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(h){
+    return '<li class="flex" style="align-items:center"><span aria-hidden="true">🎉</span><div class="grow">'
+     +'<div class="bold">'+esc(h.name)+'</div><div class="muted small">'+esc(adToBs(h.date).label)+' · '+esc(h.date)+' AD</div></div>'
+     +'<button type="button" class="btn small danger" data-act="del-holiday" data-id="'+h.id+'">Delete</button></li>'}).join("")+'</ul>'
+  +'<form id="holiday-form" class="toolbar" style="margin:16px 0 0">'
+  +'<input class="input" id="hol-name" aria-label="Holiday name" placeholder="Holiday name, e.g. Maghe Sankranti">'
+  +'<input type="date" class="input" id="hol-date" aria-label="Holiday date (AD)" style="flex:none">'
+  +'<button type="submit" class="btn primary">Add holiday</button></form>'
+  +'<p class="err" id="hol-err" role="alert" hidden></p></section>';
+ html+='<section class="card" style="margin-top:16px"><h2>Demo data</h2>'
+  +'<p class="muted small" style="margin-top:0">Changes save automatically in this browser (localStorage) and survive refresh. '
+  +'Nothing is uploaded. Reset restores the original sample companies.</p>'
+  +'<div class="actions" style="margin-top:0"><button type="button" class="btn" data-act="export-backup">Download demo backup (JSON)</button>'
+  +'<button type="button" class="btn danger" data-act="reset">'
+  +(ui.confirmReset?"Tap again — reset loses your demo edits":"Reset demo data")+'</button></div></section>';
+ return html}
+var DEPLOY_DOC=[
+"TASKVANA HRMS — PRODUCTION TRANSFER PLAN (proposed, not yet implemented)",
+"Demo: https://taskvana-hr-demo.pages.dev  ·  Production: https://taskvana.vercel.app (do not modify during development)",
+"",
+"1) FINAL APPROVED SOURCE CODE",
+"   This demo is a single static index.html. Production transfer means re-implementing the approved",
+"   modules in the production codebase (framework, auth, API, database) — not copying demo storage code.",
+"   Keep this file as the UX/workflow reference and acceptance checklist.",
+"",
+"2) COMPONENT & DESIGN CHANGES",
+"   Navy/white enterprise theme, collapsible sidebar, top bar (global search, company/branch switcher,",
+"   role preview, notification centre, dark mode), KPI cards, department/branch analytics, sheets for",
+"   forms, payslip view with print-to-PDF. Rebuild as reusable components with the same tokens.",
+"",
+"3) DATABASE SCHEMA CHANGES (proposed tables)",
+"   companies(id, name, pan, fiscal_year_start_month), branches(id, company_id, name),",
+"   users(id, company_id, employee_id, email, password_hash, role),",
+"   employees(id, company_id, branch_id, name, role, department, basic, allowances, scheme ssf|pf,",
+"     cit_percent, pan, join_date, contract_end, home_balance, sick_balance, status),",
+"   leave_requests(id, employee_id, type, start_date, end_date, days, reason, status, approver_id),",
+"   attendance(id, employee_id, date, status, unique(employee_id,date)),",
+"   payroll_runs(id, company_id, period_bs, totals_json, created_by, created_at),",
+"   payroll_lines(id, run_id, employee_id, gross, ssf_emp, ssf_er, cit, tds, net),",
+"   candidates, reviews, expenses, assets, documents(file_key, expiry), holidays,",
+"   payroll_settings(company_id, ssf_employee_pct, ssf_employer_pct, tax_slabs_json),",
+"   notifications(id, user_id, type, payload, read_at), audit_log(actor, action, entity, at).",
+"   Every tenant table carries company_id; enforce row-level isolation in queries/RLS.",
+"",
+"4) MIGRATION SCRIPTS",
+"   Versioned migrations (e.g. Prisma/Drizzle/SQL): 001_companies_branches, 002_employees,",
+"   003_leave_attendance, 004_payroll, 005_recruitment_performance_expenses_assets_documents,",
+"   006_notifications_audit. Test on a staging copy; never run against production data first.",
+"",
+"5) ENVIRONMENT VARIABLES (names only — set real values in the host, never in code)",
+"   DATABASE_URL, AUTH_SECRET, APP_URL, SMTP_HOST/SMTP_USER/SMTP_PASS (notifications),",
+"   STORAGE_BUCKET + storage keys (documents/payslips), optional AI_PROVIDER_API_KEY (real AI assistant).",
+"",
+"6) API CHANGES (proposed REST, all authenticated + role-checked server-side)",
+"   GET/POST /api/employees, PATCH/DELETE /api/employees/:id, POST /api/employees/import (CSV),",
+"   GET /api/employees/export.csv, POST /api/leave, POST /api/leave/:id/approve|reject,",
+"   PUT /api/attendance, POST /api/payroll/run, GET /api/payroll/:runId/payslip/:employeeId.pdf,",
+"   CRUD /api/candidates /api/reviews /api/expenses /api/assets /api/documents /api/holidays,",
+"   GET /api/reports/*, GET /api/notifications, POST /api/assistant (real AI, if approved).",
+"",
+"7) DEPENDENCIES",
+"   Production framework + ORM + auth library + PDF generator + CSV parser + email provider.",
+"   Pin versions, audit licences, keep the demo dependency-free.",
+"",
+"8) TESTING RESULTS (demo, this build)",
+"   Manual checks in this demo: every module opens; employee add/edit/delete; leave apply/approve/reject",
+"   updates balances; attendance marking feeds payroll absent deduction; payroll maths spot-checked",
+"   (SSF base min 60%, PF/CIT, FY 2083/84 slabs, festival allowance); CSV export/import round-trip;",
+"   payslip print view; role preview restricts payroll/approvals; company switch isolates datasets;",
+"   dark mode, collapsible nav, search, notifications; phone-width layout. Automated tests, load tests",
+"   and security review are still required before production — demo checks are not production proof.",
+"",
+"9) DEPLOYMENT INSTRUCTIONS (controlled, separate process)",
+"   a. Approve demo. b. Implement in production repo on a feature branch. c. Run migrations on staging,",
+"   seed a test company, UAT with HR. d. Back up production DB. e. Deploy during a quiet window,",
+"   run migrations, smoke-test login/payroll/payslip. f. Monitor errors; announce to users.",
+"   Never overwrite production data or configuration from the demo.",
+"",
+"10) ROLLBACK INSTRUCTIONS",
+"   Keep the previous production build deployable. If smoke tests fail: revert the deployment,",
+"   restore the pre-migration DB backup (or run down-migrations if data-safe), verify login and",
+"   existing TaskVana features, then investigate on staging. Payroll runs created during a failed",
+"   window must be reconciled manually before re-deploying.",
+"",
+"SECURITY NOTES FOR PRODUCTION",
+"   Server-side auth + role permissions (demo role switcher is only a preview), hashed passwords,",
+"   encrypted document storage, audit log, backups, PAN/salary data minimisation, HTTPS everywhere."
+].join("\n");
+function viewDeploy(){
+ return pageHead("Deployment plan","Phase 6 package: how this approved demo would transfer to production "
+  +"(taskvana.vercel.app) as a separate, controlled process. This is a <b>proposed plan</b> — production is "
+  +"not modified by this demo, and demo checks are not production proof.")
+  +'<div class="actions" style="margin:0 0 14px"><button type="button" class="btn primary" data-act="download-deploy">Download plan (.md)</button>'
+  +'<button type="button" class="btn" data-act="copy-deploy">'+(ui.copiedDeploy?"Copied ✓":"Copy plan")+'</button></div>'
+  +'<section class="card"><pre class="doc" style="margin:0">'+esc(DEPLOY_DOC)+'</pre></section>'}
+// ---------- Sheets ----------
+function sheetShell(title,body){
+ return '<div class="sheet-wrap"><div class="sheet" role="dialog" aria-label="'+esc(title)+'">'
+  +'<div class="sheet-head"><h2>'+esc(title)+'</h2>'
+  +'<button type="button" class="close" data-act="close-sheet" aria-label="Close">✕</button></div>'+body+'</div></div>'}
 function renderSheet(lines){
-  var root = document.getElementById("sheet-root");
-  if(!ui.sheet){ root.innerHTML = ""; return; }
-  if(ui.sheet.kind === "employee") root.innerHTML = employeeSheet(ui.sheet.id);
-  else if(ui.sheet.kind === "leave") root.innerHTML = leaveSheet();
-  else if(ui.sheet.kind === "payslip"){
-    var line = lines.filter(function(l){return l.employeeId===ui.sheet.id;})[0];
-    root.innerHTML = line ? payslipSheet(line) : "";
-  }
-  var first = root.querySelector("input,select,button.close");
-  if(first && ui.sheet.kind !== "payslip") first.focus();
-}
+ var root=document.getElementById("sheet-root");
+ if(!ui.sheet){root.innerHTML="";return}
+ var k=ui.sheet.kind;
+ if(k==="employee")root.innerHTML=employeeSheet(ui.sheet.id);
+ else if(k==="leave")root.innerHTML=leaveSheet(ui.sheet.empId);
+ else if(k==="payslip"){
+  var line=lines.filter(function(l){return l.employeeId===ui.sheet.id})[0]
+   ||(empById(ui.sheet.id)?calcLine(empById(ui.sheet.id),D().settings,0):null);
+  root.innerHTML=line?payslipSheet(line):""}
+ else if(k==="candidate")root.innerHTML=simpleSheet("Add candidate","candidate-form",
+  field("cand-name","Candidate name *","text","e.g. Sagar Thapa")+field("cand-role","Role applied for *")
+  +field("cand-source","Source","text","Referral / Job portal / Walk-in"),"Add candidate");
+ else if(k==="review")root.innerHTML=simpleSheet("Add performance review","review-form",
+  empSelect("rev-emp","Employee")+field("rev-period","Period","text","e.g. Q2 FY 2083/84")
+  +'<div><label class="f" for="rev-rating">Rating (1–5)</label><select class="input" id="rev-rating" style="width:100%">'
+  +[5,4,3,2,1].map(function(n){return '<option value="'+n+'">'+"★".repeat(n)+" ("+n+")</option>"}).join("")+'</select></div>'
+  +field("rev-note","Notes"),"Save review");
+ else if(k==="expense")root.innerHTML=simpleSheet("Submit expense","expense-form",
+  empSelect("exp-emp","Employee")
+  +'<div><label class="f" for="exp-cat">Category</label><select class="input" id="exp-cat" style="width:100%">'
+  +["Travel","Meals","Supplies","Communication","Training","Other"].map(function(c){return '<option>'+c+'</option>'}).join("")+'</select></div>'
+  +field("exp-amount","Amount (NPR) *","number")+field("exp-note","Note"),"Submit for approval");
+ else if(k==="asset")root.innerHTML=simpleSheet("Add asset","asset-form",
+  field("asset-name","Asset name *","text","e.g. Laptop — Dell Latitude")+field("asset-tag","Asset tag")
+  +empSelect("asset-emp","Assign to (optional)",true),"Add asset");
+ else if(k==="assign")root.innerHTML=simpleSheet("Assign asset","assign-form",
+  empSelect("assign-emp","Assign to"),"Assign");
+ else if(k==="document")root.innerHTML=simpleSheet("Add document","document-form",
+  field("doc-name","Document name *","text","e.g. PAN certificate — Aarav Sharma")
+  +'<div><label class="f" for="doc-type">Type</label><select class="input" id="doc-type" style="width:100%">'
+  +["Company","Tax","Lease","Contract","ID / Citizenship","Certificate","Other"].map(function(c){return '<option>'+c+'</option>'}).join("")+'</select></div>'
+  +field("doc-owner","Owner","text","Company or employee name")
+  +field("doc-expiry","Expiry date (AD, optional)","date"),"Add document");
+ var first=root.querySelector("input,select");
+ if(first&&k!=="payslip")first.focus()}
+function field(id,label,type,ph){
+ return '<div><label class="f" for="'+id+'">'+esc(label)+'</label><input class="input" id="'+id+'"'
+  +(type?' type="'+type+'"':"")+(type==="number"?' inputmode="numeric"':"")
+  +(ph?' placeholder="'+esc(ph)+'"':"")+'></div>'}
+function empSelect(id,label,optional){
+ return '<div><label class="f" for="'+id+'">'+esc(label)+'</label><select class="input" id="'+id+'" style="width:100%">'
+  +(optional?'<option value="">— Unassigned —</option>':"")
+  +D().employees.map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+' — '+esc(e.department)+'</option>'}).join("")
+  +'</select></div>'}
+function simpleSheet(title,formId,fields,submit){
+ return sheetShell(title,'<form class="grid" id="'+formId+'">'+fields
+  +'<p class="err" id="form-err" role="alert" hidden></p>'
+  +'<button type="submit" class="btn primary" style="padding:12px">'+esc(submit)+'</button></form>')}
 function employeeSheet(id){
-  var e = id ? empById(id) : null;
-  var v = e || {name:"",role:"",department:"Engineering",basic:50000,allowances:8000,scheme:"ssf",citPercent:0,joinDate:"",phone:"",email:""};
-  var gross = (+v.basic||0)+(+v.allowances||0);
-  var body = '<form class="grid" id="emp-form" data-id="'+(e?e.id:"")+'">'
-    + '<div><label class="f" for="emp-name">Full name *</label><input class="input" id="emp-name" value="'+esc(v.name)+'" placeholder="e.g. Sagar Thapa"></div>'
-    + '<div class="cols2"><div><label class="f" for="emp-role">Role *</label><input class="input" id="emp-role" value="'+esc(v.role)+'"></div>'
-    + '<div><label class="f" for="emp-dept">Department</label><input class="input" id="emp-dept" value="'+esc(v.department)+'" list="dept-list">'
-    + '<datalist id="dept-list">'+DEPARTMENTS.map(function(d){return '<option value="'+esc(d)+'">';}).join("")+'</datalist></div></div>'
-    + '<div class="cols2"><div><label class="f" for="emp-basic">Basic salary (NPR/month)</label><input class="input" id="emp-basic" inputmode="numeric" value="'+v.basic+'"></div>'
-    + '<div><label class="f" for="emp-allow">Allowances (NPR/month)</label><input class="input" id="emp-allow" inputmode="numeric" value="'+v.allowances+'"></div></div>'
-    + '<p class="num muted" id="emp-gross" style="margin:0">Gross '+npr(gross)+' · basic is '+(gross?Math.round(v.basic/gross*100):0)+'% of gross (SSF base minimum 60%)</p>'
-    + '<div class="cols2"><div><label class="f" for="emp-scheme">Retirement scheme</label>'
-    + '<select class="input" id="emp-scheme" style="width:100%">'
-    + '<option value="ssf"'+(v.scheme==="ssf"?" selected":"")+'>SSF (11% + 20%)</option>'
-    + '<option value="pf"'+(v.scheme==="pf"?" selected":"")+'>Provident Fund (10% + 10%)</option></select></div>'
-    + '<div><label class="f" for="emp-cit">CIT % of basic (PF only)</label>'
-    + '<input class="input" id="emp-cit" inputmode="decimal" value="'+v.citPercent+'"'+(v.scheme==="ssf"?" disabled":"")+'></div></div>'
-    + '<div class="cols2"><div><label class="f" for="emp-join">Join date (AD)</label><input class="input" id="emp-join" type="date" value="'+esc(v.joinDate)+'"></div>'
-    + '<div><label class="f" for="emp-phone">Phone</label><input class="input" id="emp-phone" value="'+esc(v.phone)+'"></div></div>'
-    + '<div><label class="f" for="emp-email">Email</label><input class="input" id="emp-email" value="'+esc(v.email)+'"></div>'
-    + '<p class="err" id="emp-err" role="alert" hidden></p>'
-    + '<button type="submit" class="btn primary" style="padding:12px">'+(e?"Save changes":"Add employee")+'</button>'
-    + (e ? '<button type="button" class="btn" data-act="delete-emp" data-id="'+e.id+'" style="color:var(--accent)">'
-        + (ui.sheet.confirmDelete ? "Tap again to remove "+esc(e.name)+" and their records" : "Remove employee") + '</button>' : "")
-    + '</form>';
-  return sheetShell(e ? "Edit "+e.name : "Add employee", body);
-}
-function leaveSheet(){
-  var first = state.employees[0];
-  var body = '<form class="grid" id="leave-form">'
-    + '<div><label class="f" for="lv-emp">Employee</label><select class="input" id="lv-emp" style="width:100%">'
-    + state.employees.map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+' — '+esc(e.department)+'</option>';}).join("")
-    + '</select><p class="muted" id="lv-balance" style="margin:4px 0 0">'
-    + (first ? "Balance: home "+first.homeBalance+" days · sick "+first.sickBalance+" days" : "") + '</p></div>'
-    + '<div><label class="f" for="lv-type">Leave type</label><select class="input" id="lv-type" style="width:100%">'
-    + Object.keys(LEAVE_LABEL).map(function(k){return '<option value="'+k+'">'+esc(LEAVE_LABEL[k])+'</option>';}).join("")
-    + '</select></div>'
-    + '<div class="cols2"><div><label class="f" for="lv-start">From (AD)</label><input class="input" id="lv-start" type="date" value="'+state.today+'"></div>'
-    + '<div><label class="f" for="lv-end">To (AD)</label><input class="input" id="lv-end" type="date" value="'+state.today+'" min="'+state.today+'"></div></div>'
-    + '<p class="muted" id="lv-days" style="margin:0">1 day · BS dates show on the request after applying.</p>'
-    + '<div><label class="f" for="lv-reason">Reason</label><input class="input" id="lv-reason" placeholder="e.g. Family function in Chitwan"></div>'
-    + '<p class="err" id="lv-err" role="alert" hidden></p>'
-    + '<button type="submit" class="btn primary" style="padding:12px">Submit for approval</button></form>';
-  return sheetShell("Apply leave", body);
-}
+ var e=id?empById(id):null;
+ var v=e||{name:"",role:"",department:"Engineering",branch:D().branches[0],basic:50000,allowances:8000,
+  scheme:"ssf",citPercent:0,joinDate:"",contractEnd:"",pan:"",phone:"",email:"",status:"Active"};
+ var gross=(+v.basic||0)+(+v.allowances||0);
+ var body='<form class="grid" id="emp-form" data-id="'+(e?e.id:"")+'">'
+  +field("emp-name","Full name *","text","e.g. Sagar Thapa")
+  +'<div class="cols2">'+field("emp-role","Role *")
+  +'<div><label class="f" for="emp-dept">Department</label><input class="input" id="emp-dept" list="dept-list">'
+  +'<datalist id="dept-list">'+DEPARTMENTS.map(function(d){return '<option value="'+esc(d)+'">'}).join("")+'</datalist></div></div>'
+  +'<div class="cols2"><div><label class="f" for="emp-branch">Branch</label><select class="input" id="emp-branch" style="width:100%">'
+  +D().branches.map(function(b){return '<option'+(v.branch===b?" selected":"")+'>'+esc(b)+'</option>'}).join("")+'</select></div>'
+  +'<div><label class="f" for="emp-status">Status</label><select class="input" id="emp-status" style="width:100%">'
+  +["Active","Probation","On leave","Exited"].map(function(s){return '<option'+(v.status===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select></div></div>'
+  +'<div class="cols2">'+field("emp-basic","Basic salary (NPR/month)","number")
+  +field("emp-allow","Allowances (NPR/month)","number")+'</div>'
+  +'<p class="num muted small" id="emp-gross" style="margin:0">Gross '+npr(gross)+' · basic is '
+  +(gross?Math.round(v.basic/gross*100):0)+'% of gross (SSF base minimum 60%)</p>'
+  +'<div class="cols2"><div><label class="f" for="emp-scheme">Retirement scheme</label>'
+  +'<select class="input" id="emp-scheme" style="width:100%">'
+  +'<option value="ssf"'+(v.scheme==="ssf"?" selected":"")+'>SSF (11% + 20%)</option>'
+  +'<option value="pf"'+(v.scheme==="pf"?" selected":"")+'>Provident Fund (10% + 10%)</option></select></div>'
+  +field("emp-cit","CIT % of basic (PF only)","number")+'</div>'
+  +'<div class="cols2">'+field("emp-join","Join date (AD)","date")+field("emp-contract","Contract end (AD, optional)","date")+'</div>'
+  +'<div class="cols2">'+field("emp-pan","PAN (demo — masked)")+field("emp-phone","Phone")+'</div>'
+  +field("emp-email","Email","email")
+  +'<p class="err" id="emp-err" role="alert" hidden></p>'
+  +'<button type="submit" class="btn primary" style="padding:12px">'+(e?"Save changes":"Add employee")+'</button>'
+  +(e?'<button type="button" class="btn danger" data-act="delete-emp" data-id="'+e.id+'">'
+    +(ui.sheet.confirmDelete?"Tap again to remove "+esc(e.name)+" and their records":"Remove employee")+'</button>':"")
+  +'</form>';
+ var html=sheetShell(e?"Edit "+e.name:"Add employee",body);
+ // fill values after building (keeps quoting simple and safe)
+ setTimeout(function(){var map={"emp-name":v.name,"emp-role":v.role,"emp-dept":v.department,
+  "emp-basic":v.basic,"emp-allow":v.allowances,"emp-cit":v.citPercent,"emp-join":v.joinDate,
+  "emp-contract":v.contractEnd||"","emp-pan":v.pan||"","emp-phone":v.phone||"","emp-email":v.email||""};
+  Object.keys(map).forEach(function(k){var el=document.getElementById(k);if(el)el.value=map[k]});
+  var cit=document.getElementById("emp-cit");if(cit)cit.disabled=v.scheme==="ssf"},0);
+ return html}
+function leaveSheet(empId){
+ var emps=D().employees,first=empId?empById(empId):emps[0];
+ var body='<form class="grid" id="leave-form">'
+  +'<div><label class="f" for="lv-emp">Employee</label><select class="input" id="lv-emp" style="width:100%">'
+  +emps.map(function(e){return '<option value="'+e.id+'"'+(first&&e.id===first.id?" selected":"")+'>'
+   +esc(e.name)+' — '+esc(e.department)+'</option>'}).join("")+'</select>'
+  +'<p class="muted small" id="lv-balance" style="margin:4px 0 0">'
+  +(first?"Balance: home "+first.homeBalance+" days · sick "+first.sickBalance+" days":"")+'</p></div>'
+  +'<div><label class="f" for="lv-type">Leave type</label><select class="input" id="lv-type" style="width:100%">'
+  +Object.keys(LEAVE_LABEL).map(function(k){return '<option value="'+k+'">'+esc(LEAVE_LABEL[k])+'</option>'}).join("")+'</select></div>'
+  +'<div class="cols2"><div><label class="f" for="lv-start">From (AD)</label><input class="input" id="lv-start" type="date" value="'+today()+'"></div>'
+  +'<div><label class="f" for="lv-end">To (AD)</label><input class="input" id="lv-end" type="date" value="'+today()+'" min="'+today()+'"></div></div>'
+  +'<p class="muted small" id="lv-days" style="margin:0">1 day · '+esc(adToBs(today()).label)+'</p>'
+  +field("lv-reason","Reason","text","e.g. Family function in Chitwan")
+  +'<p class="err" id="lv-err" role="alert" hidden></p>'
+  +'<button type="submit" class="btn primary" style="padding:12px">Submit for approval</button></form>';
+ return sheetShell("Apply leave",body)}
 function payslipSheet(l){
-  var e = empById(l.employeeId), s = state.settings;
-  function row(label, value, bold, minus){
-    return '<div class="srow num"'+(bold?' style="font-weight:900"':"")+'>'
-      + '<span'+(bold?"":' class="muted"')+'>'+esc(label)+'</span><span>'+(minus?"− ":"")+npr(value)+'</span></div>';
-  }
-  var body = '<div class="slip"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">'
-    + '<div><div style="font-weight:900">'+esc(s.companyName)+'</div>'
-    + '<div class="muted">Payslip · '+esc(periodLabel())+' · generated '+esc(adToBs(state.today).label)+'</div></div>'
-    + pill("amber","DEMO") + '</div>'
-    + '<div class="dash"><div class="bold">'+esc(l.name)+'</div>'
-    + '<div class="muted">'+esc(e?e.role:"")+' · '+esc(l.department)
-    + (e && e.joinDate ? ' · joined '+esc(adToBs(e.joinDate).label) : '') + '</div></div>'
-    + '<div class="dash">' + row("Basic salary",l.basic) + row("Allowances",l.allowances)
-    + (l.festival>0 ? row("Festival allowance",l.festival) : "") + row("Gross pay",l.gross,true) + '</div>'
-    + '<div class="dash">'
-    + row(l.scheme==="ssf" ? "SSF employee "+s.ssfEmployeePct+"% (base "+npr(l.contributionBase)+")" : "Provident Fund employee 10%", l.employeeContribution,false,true)
-    + (l.cit>0 ? row("CIT contribution",l.cit,false,true) : "")
-    + row("Income tax (TDS)",l.tds,false,true)
-    + (l.absentDeduction>0 ? row("Absent "+l.absentDays+" day(s)",l.absentDeduction,false,true) : "")
-    + '</div><div class="netbox">' + row("NET PAY",l.net,true) + '</div>'
-    + '<p class="num muted" style="font-size:12px;margin:12px 0 0">Employer '
-    + (l.scheme==="ssf" ? "SSF "+s.ssfEmployerPct+"%" : "PF 10%") + ': '+npr(l.employerContribution)
-    + ' · total employer cost '+npr(l.employerCost)+' · annual taxable '+npr(l.annualTaxable)
-    + ' · annual tax '+npr(l.annualTax)+' (FY 2083/84 slabs, demo estimate)</p></div>'
-    + '<button type="button" class="btn primary" data-act="copy-payslip" data-id="'+l.employeeId+'" style="width:100%;padding:12px;margin-top:12px">'
-    + (ui.sheet.copied ? "Copied ✓" : "Copy payslip text") + '</button>';
-  return sheetShell("Payslip", body);
-}
+ var e=empById(l.employeeId),s=D().settings;
+ function row(label,value,bold,minus){
+  return '<div class="srow num"'+(bold?' style="font-weight:900"':"")+'>'
+   +'<span'+(bold?"":' style="color:#5b6b85"')+'>'+esc(label)+'</span><span>'+(minus?"− ":"")+npr(value)+'</span></div>'}
+ var body='<div class="slip" id="payslip-print"><div class="flex" style="justify-content:space-between">'
+  +'<div><div style="font-weight:900">'+esc(s.companyName)+'</div>'
+  +'<div class="small" style="color:#5b6b85">Payslip · '+esc(periodLabel())+' · generated '+esc(adToBs(today()).label)
+  +(s.companyPan?' · PAN '+esc(s.companyPan):"")+'</div></div>'+pill("amber","DEMO")+'</div>'
+  +'<div class="dash"><div class="bold">'+esc(l.name)+'</div>'
+  +'<div class="small" style="color:#5b6b85">'+esc(e?e.role:"")+' · '+esc(l.department)+' · '+esc(l.branch)
+  +(e&&e.joinDate?' · joined '+esc(adToBs(e.joinDate).label):"")+'</div></div>'
+  +'<div class="dash">'+row("Basic salary",l.basic)+row("Allowances",l.allowances)
+  +(l.festival>0?row("Festival allowance",l.festival):"")+row("Gross pay",l.gross,true)+'</div>'
+  +'<div class="dash">'
+  +row(l.scheme==="ssf"?"SSF employee "+s.ssfEmployeePct+"% (base "+npr(l.contributionBase)+")":"Provident Fund employee 10%",l.employeeContribution,false,true)
+  +(l.cit>0?row("CIT contribution",l.cit,false,true):"")
+  +row("Income tax (TDS)",l.tds,false,true)
+  +(l.absentDeduction>0?row("Absent "+l.absentDays+" day(s)",l.absentDeduction,false,true):"")
+  +'</div><div class="netbox">'+row("NET PAY",l.net,true)+'</div>'
+  +'<p class="num small" style="color:#5b6b85;margin:12px 0 0">Employer '
+  +(l.scheme==="ssf"?"SSF "+s.ssfEmployerPct+"%":"PF 10%")+': '+npr(l.employerContribution)
+  +' · total employer cost '+npr(l.employerCost)+' · annual taxable '+npr(l.annualTaxable)
+  +' · annual tax '+npr(l.annualTax)+' (FY 2083/84 slabs, demo estimate)</p></div>'
+  +'<div class="actions no-print"><button type="button" class="btn primary" data-act="print-payslip" data-id="'+l.employeeId+'" style="flex:1;padding:12px">Print / save as PDF</button>'
+  +'<button type="button" class="btn" data-act="download-payslip" data-id="'+l.employeeId+'" style="padding:12px">Download payslip</button>'
+  +'<button type="button" class="btn" data-act="copy-payslip" data-id="'+l.employeeId+'" style="padding:12px">'
+  +(ui.sheet.copied?"Copied ✓":"Copy text")+'</button></div>'
+  +'<p class="muted small no-print" style="margin:10px 0 0">Print / save as PDF opens a clean payslip page — use your browser\'s Print → Save as PDF there.</p>';
+ return sheetShell("Payslip",body)}
 function payslipText(l){
-  var s = state.settings;
-  return [ s.companyName+" — Payslip "+periodLabel()+" (DEMO)",
-    l.name+" · "+l.department,
-    "Basic "+npr(l.basic)+" + Allowances "+npr(l.allowances)+(l.festival?" + Festival "+npr(l.festival):"")+" = Gross "+npr(l.gross),
-    (l.scheme==="ssf"?"SSF":"PF")+" employee "+npr(l.employeeContribution)+(l.cit?" · CIT "+npr(l.cit):"")+" · TDS "+npr(l.tds)+(l.absentDeduction?" · Absent deduction "+npr(l.absentDeduction):""),
-    "NET PAY "+npr(l.net) ].join("\n");
-}
+ var s=D().settings;
+ return[s.companyName+" — Payslip "+periodLabel()+" (DEMO)",l.name+" · "+l.department+" · "+l.branch,
+  "Basic "+npr(l.basic)+" + Allowances "+npr(l.allowances)+(l.festival?" + Festival "+npr(l.festival):"")+" = Gross "+npr(l.gross),
+  (l.scheme==="ssf"?"SSF":"PF")+" employee "+npr(l.employeeContribution)+(l.cit?" · CIT "+npr(l.cit):"")
+  +" · TDS "+npr(l.tds)+(l.absentDeduction?" · Absent deduction "+npr(l.absentDeduction):""),
+  "NET PAY "+npr(l.net)].join("\n")}
+function payslipHtml(l){
+ var s=D().settings,e=empById(l.employeeId);
+ function r(a,b){return '<tr><td>'+esc(a)+'</td><td style="text-align:right">'+esc(b)+'</td></tr>'}
+ return '<!doctype html><html><head><meta charset="utf-8"><title>Payslip — '+esc(l.name)+' — '+esc(periodLabel())+'</title>'
+  +'<style>body{font-family:system-ui,sans-serif;color:#10203d;max-width:640px;margin:32px auto;padding:0 20px}'
+  +'table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px dashed #c9d6ec}'
+  +'.net{font-size:20px;font-weight:900;background:#e8effc;padding:12px;border-radius:10px;display:flex;justify-content:space-between}'
+  +'@media print{button{display:none}}</style></head><body>'
+  +'<h2 style="margin:0">'+esc(s.companyName)+'</h2><p>Payslip · '+esc(periodLabel())+' · '+esc(adToBs(today()).label)
+  +(s.companyPan?' · PAN '+esc(s.companyPan):"")+' · DEMO</p>'
+  +'<p><b>'+esc(l.name)+'</b> — '+esc(e?e.role:"")+', '+esc(l.department)+', '+esc(l.branch)+'</p><table>'
+  +r("Basic salary",npr(l.basic))+r("Allowances",npr(l.allowances))
+  +(l.festival?r("Festival allowance",npr(l.festival)):"")+r("Gross pay",npr(l.gross))
+  +r((l.scheme==="ssf"?"SSF employee":"PF employee"),"− "+npr(l.employeeContribution))
+  +(l.cit?r("CIT","− "+npr(l.cit)):"")+r("Income tax (TDS)","− "+npr(l.tds))
+  +(l.absentDeduction?r("Absent deduction","− "+npr(l.absentDeduction)):"")
+  +'</table><p class="net"><span>NET PAY</span><span>'+npr(l.net)+'</span></p>'
+  +'<p style="color:#5b6b85;font-size:13px">Employer contribution '+npr(l.employerContribution)
+  +' · employer cost '+npr(l.employerCost)+' · demo estimate, verify before paying.</p>'
+  +'<p style="color:#5b6b85;font-size:13px">To save as PDF: press Ctrl+P (or Cmd+P on Mac), then choose Save as PDF.</p></body></html>'}
+// ---------- Exports ----------
+function exportCsv(kind){
+ var lines=payrollLines(),rows=[],name=kind+".csv";
+ if(kind==="employees"){name="taskvana-employees.csv";
+  rows=[["name","role","department","branch","basic","allowances","scheme","citPercent","joinDate","contractEnd","pan","email","phone","status"]];
+  D().employees.forEach(function(e){rows.push([e.name,e.role,e.department,e.branch,e.basic,e.allowances,e.scheme,
+   e.citPercent,e.joinDate,e.contractEnd||"",e.pan||"",e.email,e.phone,e.status])})}
+ else if(kind==="payroll"){name="taskvana-payroll-"+periodLabel().replace(/\s+/g,"-")+".csv";
+  rows=[["employee","department","branch","scheme","basic","allowances","festival","gross","employeeContribution","cit","tds","absentDeduction","net","employerContribution","employerCost"]];
+  lines.forEach(function(l){rows.push([l.name,l.department,l.branch,l.scheme,l.basic,l.allowances,l.festival,l.gross,
+   l.employeeContribution,l.cit,l.tds,l.absentDeduction,l.net,l.employerContribution,l.employerCost])})}
+ else if(kind==="bank"){name="taskvana-bank-transfer.csv";
+  rows=[["employee","branch","netPayNPR","period","remarks"]];
+  lines.forEach(function(l){rows.push([l.name,l.branch,l.net,periodLabel(),"Salary "+periodLabel()])})}
+ else if(kind==="attendance"){name="taskvana-attendance-"+(ui.attDate||today())+".csv";
+  var day=ui.attDate||today();rows=[["employee","department","branch","dateAD","dateBS","status"]];
+  visibleEmployees().forEach(function(e){
+   var a=D().attendance.filter(function(x){return x.date===day&&x.employeeId===e.id})[0];
+   rows.push([e.name,e.department,e.branch,day,adToBs(day).label,a?ATT_LABEL[a.status]:"Not marked"])})}
+ else if(kind==="leave"){name="taskvana-leave.csv";
+  rows=[["employee","type","fromAD","toAD","fromBS","toBS","days","reason","status"]];
+  D().leaves.forEach(function(l){var e=empById(l.employeeId);
+   rows.push([e?e.name:"",LEAVE_LABEL[l.type]||l.type,l.startDate,l.endDate,adToBs(l.startDate).label,
+    adToBs(l.endDate).label,l.days,l.reason,l.status])})}
+ else if(kind==="expenses"){name="taskvana-expenses.csv";rows=[["employee","category","amountNPR","dateAD","dateBS","note","status"]];
+  D().expenses.forEach(function(x){var e=empById(x.employeeId);
+   rows.push([e?e.name:"",x.category,x.amount,x.date,adToBs(x.date).label,x.note,x.status])})}
+ else if(kind==="assets"){name="taskvana-assets.csv";rows=[["asset","tag","assignedTo","status"]];
+  D().assets.forEach(function(a){var e=a.assignedTo?empById(a.assignedTo):null;
+   rows.push([a.name,a.tag,e?e.name:"",a.status])})}
+ else if(kind==="candidates"){name="taskvana-candidates.csv";rows=[["candidate","role","source","appliedAD","appliedBS","stage"]];
+  D().candidates.forEach(function(c){rows.push([c.name,c.role,c.source,c.applied,adToBs(c.applied).label,c.stage])})}
+ else if(kind==="reviews"){name="taskvana-reviews.csv";rows=[["employee","period","rating","note"]];
+  D().reviews.forEach(function(r){var e=empById(r.employeeId);rows.push([e?e.name:"",r.period,r.rating,r.note])})}
+ else if(kind==="documents"){name="taskvana-documents.csv";rows=[["document","type","owner","expiryAD","expiryBS"]];
+  D().documents.forEach(function(d){rows.push([d.name,d.type,d.owner,d.expiry||"",d.expiry?adToBs(d.expiry).label:""])})}
+ download(name,toCsv(rows),"text/csv;charset=utf-8");
+ ui.notice="Downloaded "+name+" ("+(rows.length-1)+" row(s)).";render()}
 
 // ---------- Actions ----------
-function decideLeave(id, decision){
-  var l = state.leaves.filter(function(x){return x.id===id;})[0];
-  if(!l) return;
-  var was = l.status==="approved", will = decision==="approved";
-  if(was !== will && (l.type==="home"||l.type==="sick")){
-    var e = empById(l.employeeId);
-    if(e){
-      var delta = will ? -l.days : l.days;
-      if(l.type==="home") e.homeBalance = Math.max(0, e.homeBalance+delta);
-      else e.sickBalance = Math.max(0, e.sickBalance+delta);
-    }
-  }
-  l.status = decision;
-  ui.notice = decision==="approved" ? "Leave approved." : decision==="rejected" ? "Leave rejected." : "Leave moved back to pending.";
-  render();
-}
-function markAttendance(empId, date, status){
-  var found = null;
-  state.attendance.forEach(function(a){ if(a.employeeId===empId && a.date===date) found = a; });
-  if(found) found.status = status;
-  else state.attendance.push({employeeId:empId, date:date, status:status});
-}
-
-document.addEventListener("click", function(ev){
-  var backdrop = ev.target.classList && ev.target.classList.contains("sheet-wrap");
-  if(backdrop){ ui.sheet = null; render(); return; }
-  var btn = ev.target.closest ? ev.target.closest("[data-act]") : null;
-  if(!btn) return;
-  var act = btn.getAttribute("data-act"), id = Number(btn.getAttribute("data-id"));
-  if(act==="dismiss"){ ui.notice=""; render(); }
-  else if(act==="tab"){ ui.tab = btn.getAttribute("data-tab"); render(); window.scrollTo(0,0); }
-  else if(act==="apply-leave"){ ui.sheet = {kind:"leave"}; render(); }
-  else if(act==="add-emp"){ ui.sheet = {kind:"employee", id:null}; render(); }
-  else if(act==="edit-emp"){ ui.sheet = {kind:"employee", id:id}; render(); }
-  else if(act==="payslip"){ ui.sheet = {kind:"payslip", id:id}; render(); }
-  else if(act==="close-sheet"){ ui.sheet = null; render(); }
-  else if(act==="decide"){ decideLeave(id, btn.getAttribute("data-decision")); }
-  else if(act==="mark"){
-    markAttendance(id, ui.attDate||state.today, btn.getAttribute("data-status"));
-    render();
-  }
-  else if(act==="mark-all"){
-    var day = ui.attDate||state.today, marked = {};
-    state.attendance.forEach(function(a){ if(a.date===day) marked[a.employeeId]=true; });
-    state.employees.forEach(function(e){ if(!marked[e.id]) markAttendance(e.id, day, "present"); });
-    ui.notice = "Unmarked employees marked present for "+adToBs(day).label+".";
-    render();
-  }
-  else if(act==="run-payroll"){
-    var lines = payrollLines(), tot = totals(lines);
-    state.runs.unshift({id:state.nextRunId++, periodLabel:periodLabel(), totalNet:tot.net,
-      totalGross:tot.gross, totalTds:tot.tds, savedOn:state.today});
-    ui.notice = "Payroll saved for "+periodLabel()+" — net payable "+npr(tot.net)+".";
-    render();
-  }
-  else if(act==="reset"){
-    if(ui.confirmReset){
-      state = seed(); ui.confirmReset = false; ui.sheet = null; ui.attDate = "";
-      ui.notice = "Demo data restored.";
-    } else ui.confirmReset = true;
-    render();
-  }
-  else if(act==="delete-emp"){
-    if(ui.sheet && ui.sheet.confirmDelete){
-      var e = empById(id);
-      state.employees = state.employees.filter(function(x){return x.id!==id;});
-      state.leaves = state.leaves.filter(function(x){return x.employeeId!==id;});
-      state.attendance = state.attendance.filter(function(x){return x.employeeId!==id;});
-      ui.sheet = null;
-      ui.notice = (e?e.name:"Employee")+" removed.";
-    } else if(ui.sheet) ui.sheet.confirmDelete = true;
-    render();
-  }
-  else if(act==="copy-payslip"){
-    var line = payrollLines().filter(function(l){return l.employeeId===id;})[0];
-    if(line && navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(payslipText(line)).then(function(){
-        if(ui.sheet) ui.sheet.copied = true;
-        render();
-      }, function(){ ui.notice = "Copy was blocked by the browser."; render(); });
-    } else { ui.notice = "Copy is not available in this browser."; render(); }
-  }
+function decideLeave(id,decision){
+ if(!can("approveLeave")){ui.notice="Role "+ui.role+" cannot decide leave. Switch role to Manager, HR Manager or Admin.";render();return}
+ var l=D().leaves.filter(function(x){return x.id===id})[0];if(!l)return;
+ var was=l.status==="approved",will=decision==="approved";
+ if(was!==will&&(l.type==="home"||l.type==="sick")){
+  var e=empById(l.employeeId);
+  if(e){var delta=will?-l.days:l.days;
+   if(l.type==="home")e.homeBalance=Math.max(0,e.homeBalance+delta);
+   else e.sickBalance=Math.max(0,e.sickBalance+delta)}}
+ l.status=decision;save();
+ ui.notice=decision==="approved"?"Leave approved — balance updated."
+  :decision==="rejected"?"Leave rejected.":"Leave moved back to pending.";
+ render()}
+function markAttendance(empId,date,status){
+ var found=null;
+ D().attendance.forEach(function(a){if(a.employeeId===empId&&a.date===date)found=a});
+ if(found)found.status=status;else D().attendance.push({employeeId:empId,date:date,status:status});
+ save()}
+document.addEventListener("click",function(ev){
+ if(ev.target.classList&&ev.target.classList.contains("sheet-wrap")){ui.sheet=null;render();return}
+ var btn=ev.target.closest?ev.target.closest("[data-act]"):null;if(!btn)return;
+ var act=btn.getAttribute("data-act"),id=Number(btn.getAttribute("data-id"));
+ if(act==="dismiss"){ui.notice="";render()}
+ else if(act==="tab"){ui.tab=btn.getAttribute("data-tab");ui.sideOpen=false;ui.globalQ="";render();window.scrollTo(0,0)}
+ else if(act==="open-side"){ui.sideOpen=true;render()}
+ else if(act==="close-side"){ui.sideOpen=false;render()}
+ else if(act==="collapse"){ui.collapsed=!ui.collapsed;saveUi();render()}
+ else if(act==="dark"){ui.dark=!ui.dark;saveUi();render()}
+ else if(act==="notifs"){ui.showNotifs=!ui.showNotifs;render()}
+ else if(act==="notifs-read"){D().readNotifs=notifications().map(function(n){return n.id});save();render()}
+ else if(act==="notif-go"){var nid=btn.getAttribute("data-id");
+  if(D().readNotifs.indexOf(nid)<0)D().readNotifs.push(nid);save();
+  ui.tab=btn.getAttribute("data-tab");ui.showNotifs=false;render();window.scrollTo(0,0)}
+ else if(act==="search-emp"){ui.tab="people";ui.search=(empById(id)||{}).name||"";ui.globalQ="";render();window.scrollTo(0,0)}
+ else if(act==="apply-leave"){ui.sheet={kind:"leave",empId:id||null};render()}
+ else if(act==="add-emp"){ui.sheet={kind:"employee",id:null};render()}
+ else if(act==="edit-emp"){ui.sheet={kind:"employee",id:id};render()}
+ else if(act==="payslip"){ui.sheet={kind:"payslip",id:id};render()}
+ else if(act==="self-as"){ui.selfId=id;ui.tab="self";render();window.scrollTo(0,0)}
+ else if(act==="close-sheet"){ui.sheet=null;render()}
+ else if(act==="decide")decideLeave(id,btn.getAttribute("data-decision"));
+ else if(act==="mark"){markAttendance(id,ui.tab==="self"?today():(ui.attDate||today()),btn.getAttribute("data-status"));render()}
+ else if(act==="mark-all"){
+  var day=ui.attDate||today(),marked={};
+  D().attendance.forEach(function(a){if(a.date===day)marked[a.employeeId]=true});
+  visibleEmployees().forEach(function(e){if(!marked[e.id])markAttendance(e.id,day,"present")});
+  ui.notice="Unmarked employees marked present for "+adToBs(day).label+".";render()}
+ else if(act==="run-payroll"){
+  var lines=payrollLines(),tot=totals(lines);
+  D().runs.unshift({id:D().nextIds.run++,periodLabel:periodLabel(),totalNet:tot.net,totalGross:tot.gross,
+   totalTds:tot.tds,savedOn:today(),by:ui.role});save();
+  ui.notice="Payroll saved for "+periodLabel()+" — net payable "+npr(tot.net)+".";render()}
+ else if(act==="reset"){
+  if(ui.confirmReset){state=seedAll();ui.confirmReset=false;ui.sheet=null;ui.attDate="";ui.branch="All";
+   ui.selfId=null;ui.chat=[];save();ui.notice="Demo data restored (both sample companies)."}
+  else ui.confirmReset=true;
+  render()}
+ else if(act==="delete-emp"){
+  if(ui.sheet&&ui.sheet.confirmDelete){
+   var e=empById(id);
+   D().employees=D().employees.filter(function(x){return x.id!==id});
+   D().leaves=D().leaves.filter(function(x){return x.employeeId!==id});
+   D().attendance=D().attendance.filter(function(x){return x.employeeId!==id});
+   ui.sheet=null;save();ui.notice=(e?e.name:"Employee")+" removed."}
+  else if(ui.sheet)ui.sheet.confirmDelete=true;
+  render()}
+ else if(act==="copy-payslip"||act==="download-payslip"||act==="print-payslip"){
+  var line=payrollLines().filter(function(l){return l.employeeId===id})[0]
+   ||calcLine(empById(id),D().settings,0);
+  if(act==="copy-payslip"){
+   if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(payslipText(line)).then(function(){
+     if(ui.sheet)ui.sheet.copied=true;render()},
+     function(){ui.notice="Copy was blocked by the browser.";render()});
+   else{ui.notice="Copy is not available in this browser.";render()}}
+  else if(act==="download-payslip"){
+   download("payslip-"+line.name.replace(/\s+/g,"-")+".html",payslipHtml(line),"text/html;charset=utf-8");
+   ui.notice="Payslip downloaded — open it and use Print → Save as PDF.";render()}
+  else{
+   var blob=new Blob([payslipHtml(line)],{type:"text/html;charset=utf-8"});
+   var url=URL.createObjectURL(blob),win=window.open(url,"_blank");
+   if(!win){download("payslip-"+line.name.replace(/\s+/g,"-")+".html",payslipHtml(line),"text/html;charset=utf-8");
+    ui.notice="Pop-up blocked, so the payslip downloaded instead — open it to print / save as PDF."}
+   else ui.notice="Payslip opened in a new tab — use Print → Save as PDF there.";
+   render()}}
+ else if(act==="export-emp")exportCsv("employees");
+ else if(act==="export-payroll")exportCsv("payroll");
+ else if(act==="export-bank")exportCsv("bank");
+ else if(act==="export-att")exportCsv("attendance");
+ else if(act==="export-leave")exportCsv("leave");
+ else if(act==="export-expenses")exportCsv("expenses");
+ else if(act==="export-assets")exportCsv("assets");
+ else if(act==="export-candidates")exportCsv("candidates");
+ else if(act==="export-reviews")exportCsv("reviews");
+ else if(act==="export-docs")exportCsv("documents");
+ else if(act==="export-backup"){download("taskvana-demo-backup.json",JSON.stringify(state,null,2),"application/json");
+  ui.notice="Demo backup downloaded (JSON).";render()}
+ else if(act==="download-deploy"){download("taskvana-production-transfer-plan.md",DEPLOY_DOC,"text/markdown;charset=utf-8");
+  ui.notice="Deployment plan downloaded.";render()}
+ else if(act==="copy-deploy"){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(DEPLOY_DOC).then(function(){ui.copiedDeploy=true;render()},
+    function(){ui.notice="Copy was blocked by the browser.";render()});
+  else{ui.notice="Copy is not available in this browser.";render()}}
+ else if(act==="add-candidate"){ui.sheet={kind:"candidate"};render()}
+ else if(act==="cand-advance"){
+  var c=D().candidates.filter(function(x){return x.id===id})[0];
+  if(c){var idx=STAGES.indexOf(c.stage);c.stage=STAGES[Math.min(idx+1,4)];
+   if(c.stage==="Hired"){
+    D().employees.push({id:D().nextIds.emp++,name:c.name,role:c.role,department:"Operations",
+     branch:D().branches[0],basic:40000,allowances:6000,scheme:"ssf",citPercent:0,joinDate:today(),
+     contractEnd:"",pan:"30XXXXXXX",email:"",phone:"",homeBalance:18,sickBalance:12,status:"Probation",isDemo:false});
+    ui.notice=c.name+" hired and added to Employees (set salary/department there)."}
+   else ui.notice=c.name+" moved to "+c.stage+".";
+   save()}render()}
+ else if(act==="cand-reject"){
+  var c2=D().candidates.filter(function(x){return x.id===id})[0];
+  if(c2){c2.stage="Rejected";save();ui.notice=c2.name+" marked Rejected."}render()}
+ else if(act==="add-review"){ui.sheet={kind:"review"};render()}
+ else if(act==="del-review"){D().reviews=D().reviews.filter(function(x){return x.id!==id});save();
+  ui.notice="Review deleted.";render()}
+ else if(act==="add-expense"){ui.sheet={kind:"expense"};render()}
+ else if(act==="exp-decide"){
+  if(!can("approveExpense")){ui.notice="Role "+ui.role+" cannot approve expenses.";render();return}
+  var x=D().expenses.filter(function(v){return v.id===id})[0];
+  if(x){x.status=btn.getAttribute("data-decision");save();
+   ui.notice="Expense "+x.status+"."}render()}
+ else if(act==="add-asset"){ui.sheet={kind:"asset"};render()}
+ else if(act==="asset-return"){
+  var a=D().assets.filter(function(v){return v.id===id})[0];
+  if(a){a.assignedTo=null;a.status="Available";save();ui.notice=a.name+" returned."}render()}
+ else if(act==="asset-assign"){ui.sheet={kind:"assign",id:id};render()}
+ else if(act==="del-asset"){D().assets=D().assets.filter(function(v){return v.id!==id});save();
+  ui.notice="Asset deleted.";render()}
+ else if(act==="add-doc"){ui.sheet={kind:"document"};render()}
+ else if(act==="del-doc"){D().documents=D().documents.filter(function(v){return v.id!==id});save();
+  ui.notice="Document removed from register.";render()}
+ else if(act==="del-holiday"){D().holidays=D().holidays.filter(function(v){return v.id!==id});save();
+  ui.notice="Holiday deleted.";render()}
+ else if(act==="ask"){var q=btn.getAttribute("data-q");
+  ui.chat.push({who:"me",text:q});ui.chat.push({who:"bot",text:assistantAnswer(q)});render()}
 });
-
-document.addEventListener("input", function(ev){
-  if(ev.target.id==="search"){
-    ui.search = ev.target.value;
-    var pos = ev.target.selectionStart;
-    render();
-    var el = document.getElementById("search");
-    if(el){ el.focus(); try{ el.setSelectionRange(pos,pos); }catch(e){} }
-  }
-  if(ev.target.id==="emp-basic" || ev.target.id==="emp-allow"){
-    var basic = Number(document.getElementById("emp-basic").value)||0;
-    var allow = Number(document.getElementById("emp-allow").value)||0;
-    var gross = basic+allow, out = document.getElementById("emp-gross");
-    if(out) out.textContent = "Gross "+npr(gross)+" · basic is "+(gross?Math.round(basic/gross*100):0)+"% of gross (SSF base minimum 60%)";
-  }
-  if(ev.target.id==="lv-start" || ev.target.id==="lv-end") updateLeaveDays();
+// ---------- Inputs & forms ----------
+document.addEventListener("input",function(ev){
+ var id=ev.target.id;
+ if(id==="search"){ui.search=ev.target.value;var pos=ev.target.selectionStart;render();
+  var el=document.getElementById("search");
+  if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+ if(id==="global-search"){ui.globalQ=ev.target.value;var p2=ev.target.selectionStart;render();
+  var g=document.getElementById("global-search");
+  if(g){g.focus();try{g.setSelectionRange(p2,p2)}catch(e){}}}
+ if(id==="emp-basic"||id==="emp-allow"){
+  var basic=Number(document.getElementById("emp-basic").value)||0;
+  var allow=Number(document.getElementById("emp-allow").value)||0;
+  var gross=basic+allow,out=document.getElementById("emp-gross");
+  if(out)out.textContent="Gross "+npr(gross)+" · basic is "+(gross?Math.round(basic/gross*100):0)+"% of gross (SSF base minimum 60%)"}
+ if(id==="lv-start"||id==="lv-end")updateLeaveDays();
 });
-document.addEventListener("change", function(ev){
-  if(ev.target.id==="dept"){ ui.dept = ev.target.value; render(); }
-  if(ev.target.id==="att-date"){ ui.attDate = ev.target.value || state.today; render(); }
-  if(ev.target.id==="emp-scheme"){
-    var cit = document.getElementById("emp-cit");
-    if(cit) cit.disabled = ev.target.value==="ssf";
-  }
-  if(ev.target.id==="lv-emp"){
-    var e = empById(Number(ev.target.value)), out = document.getElementById("lv-balance");
-    if(e && out) out.textContent = "Balance: home "+e.homeBalance+" days · sick "+e.sickBalance+" days";
-  }
-  if(ev.target.id==="lv-start" || ev.target.id==="lv-end") updateLeaveDays();
+document.addEventListener("change",function(ev){
+ var id=ev.target.id;
+ if(id==="dept"){ui.dept=ev.target.value;render()}
+ if(id==="att-date"){ui.attDate=ev.target.value||today();render()}
+ if(id==="company-switch"){state.activeCompany=ev.target.value;ui.branch="All";ui.selfId=null;ui.showNotifs=false;save();
+  var c=state.companies.filter(function(x){return x.id===state.activeCompany})[0];
+  ui.notice="Switched to "+(c?c.name:"company")+" — separate demo dataset.";render();window.scrollTo(0,0)}
+ if(id==="branch-switch"){ui.branch=ev.target.value;render()}
+ if(id==="role-switch"){ui.role=ev.target.value;saveUi();
+  ui.notice="Previewing as "+ui.role+". Permissions update across modules (demo preview only).";render()}
+ if(id==="self-select"){ui.selfId=Number(ev.target.value);render()}
+ if(id==="emp-scheme"){var cit=document.getElementById("emp-cit");
+  if(cit)cit.disabled=ev.target.value==="ssf"}
+ if(id==="lv-emp"){var e=empById(Number(ev.target.value)),out=document.getElementById("lv-balance");
+  if(e&&out)out.textContent="Balance: home "+e.homeBalance+" days · sick "+e.sickBalance+" days"}
+ if(id==="lv-start"||id==="lv-end")updateLeaveDays();
+ if(id==="import-emp"&&ev.target.files&&ev.target.files[0])importEmployees(ev.target.files[0]);
 });
+function importEmployees(file){
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var rows=parseCsv(String(reader.result||""));
+   if(rows.length<2)throw new Error("empty");
+   var head=rows[0].map(function(h){return h.trim().toLowerCase()});
+   function col(names){for(var i=0;i<names.length;i++){var j=head.indexOf(names[i]);if(j>=0)return j}return -1}
+   var ci={name:col(["name"]),role:col(["role"]),dept:col(["department","dept"]),branch:col(["branch"]),
+    basic:col(["basic"]),allow:col(["allowances","allowance"]),scheme:col(["scheme"]),
+    join:col(["joindate","join date","join"])};
+   if(ci.name<0)throw new Error("no name column");
+   var added=0,skipped=0;
+   rows.slice(1).forEach(function(r){
+    var name=(r[ci.name]||"").trim();if(!name){skipped++;return}
+    var branch=ci.branch>=0?(r[ci.branch]||"").trim():"";
+    if(D().branches.indexOf(branch)<0)branch=D().branches[0];
+    D().employees.push({id:D().nextIds.emp++,name:name,
+     role:ci.role>=0&&(r[ci.role]||"").trim()?(r[ci.role]).trim():"Employee",
+     department:ci.dept>=0&&(r[ci.dept]||"").trim()?(r[ci.dept]).trim():"Operations",
+     branch:branch,
+     basic:Math.max(0,Math.round(Number(ci.basic>=0?r[ci.basic]:0)||0)),
+     allowances:Math.max(0,Math.round(Number(ci.allow>=0?r[ci.allow]:0)||0)),
+     scheme:ci.scheme>=0&&String(r[ci.scheme]).trim().toLowerCase()==="pf"?"pf":"ssf",
+     citPercent:0,joinDate:ci.join>=0?(r[ci.join]||"").trim():"",contractEnd:"",pan:"30XXXXXXX",
+     email:"",phone:"",homeBalance:18,sickBalance:12,status:"Active",isDemo:false});
+    added++});
+   save();ui.notice="CSV import done: "+added+" employee(s) added"+(skipped?", "+skipped+" row(s) skipped (no name)":"")+".";
+  }catch(err){ui.notice="Import failed — use a CSV with a header row including a name column (export first to see the format)."}
+  render()};
+ reader.onerror=function(){ui.notice="Could not read that file.";render()};
+ reader.readAsText(file)}
 function leaveDays(){
-  var s = document.getElementById("lv-start"), e = document.getElementById("lv-end");
-  if(!s || !e || !s.value || !e.value) return 1;
-  return Math.max(1, Math.round((new Date(e.value+"T00:00:00Z") - new Date(s.value+"T00:00:00Z"))/86400000)+1);
-}
+ var s=document.getElementById("lv-start"),e=document.getElementById("lv-end");
+ if(!s||!e||!s.value||!e.value)return 1;
+ return Math.max(1,daysBetween(s.value,e.value)+1)}
 function updateLeaveDays(){
-  var out = document.getElementById("lv-days"), d = leaveDays();
-  var s = document.getElementById("lv-start"), e = document.getElementById("lv-end");
-  if(out) out.textContent = d+" day"+(d===1?"":"s")
-    + (s && e && s.value && e.value ? " · "+adToBs(s.value).label+" → "+adToBs(e.value).label : "")
-    + " · BS dates show on the request after applying.";
-}
-
-document.addEventListener("submit", function(ev){
-  ev.preventDefault();
-  if(ev.target.id==="emp-form"){
-    var name = document.getElementById("emp-name").value.trim();
-    var role = document.getElementById("emp-role").value.trim();
-    var err = document.getElementById("emp-err");
-    if(!name || !role){ err.textContent = "Name and role are required."; err.hidden = false; return; }
-    var data = {
-      name:name, role:role,
-      department:document.getElementById("emp-dept").value.trim()||"Operations",
-      basic:Math.max(0, Math.round(Number(document.getElementById("emp-basic").value)||0)),
-      allowances:Math.max(0, Math.round(Number(document.getElementById("emp-allow").value)||0)),
-      scheme:document.getElementById("emp-scheme").value,
-      citPercent:Math.min(50, Math.max(0, Number(document.getElementById("emp-cit").value)||0)),
-      joinDate:document.getElementById("emp-join").value,
-      phone:document.getElementById("emp-phone").value.trim(),
-      email:document.getElementById("emp-email").value.trim()
-    };
-    var editId = Number(ev.target.getAttribute("data-id"));
-    if(editId){
-      var e = empById(editId);
-      Object.keys(data).forEach(function(k){ e[k] = data[k]; });
-      ui.notice = name+" updated — payroll recalculated.";
-    } else {
-      data.id = state.nextEmpId++; data.homeBalance = 18; data.sickBalance = 12; data.isDemo = false;
-      state.employees.push(data);
-      ui.notice = name+" added.";
-    }
-    ui.sheet = null; render();
-  }
-  else if(ev.target.id==="leave-form"){
-    var empId = Number(document.getElementById("lv-emp").value);
-    var start = document.getElementById("lv-start").value, end = document.getElementById("lv-end").value;
-    var lerr = document.getElementById("lv-err");
-    if(!empId){ lerr.textContent = "Add an employee first."; lerr.hidden = false; return; }
-    if(!start || !end || end < start){ lerr.textContent = "End date is before start date."; lerr.hidden = false; return; }
-    var days = leaveDays();
-    state.leaves.unshift({ id:state.nextLeaveId++, employeeId:empId,
-      type:document.getElementById("lv-type").value, startDate:start, endDate:end, days:days,
-      reason:document.getElementById("lv-reason").value.trim(), status:"pending" });
-    var emp = empById(empId);
-    ui.sheet = null; ui.tab = "leave";
-    ui.notice = "Leave applied for "+(emp?emp.name:"employee")+" — "+days+" day"+(days===1?"":"s")+", waiting for approval.";
-    render(); window.scrollTo(0,0);
-  }
-  else if(ev.target.id==="settings-form"){
-    state.settings.companyName = document.getElementById("set-company").value.trim() || state.settings.companyName;
-    state.settings.ssfEmployeePct = Math.min(50, Math.max(0, Number(document.getElementById("set-ssf-emp").value)||0));
-    state.settings.ssfEmployerPct = Math.min(50, Math.max(0, Number(document.getElementById("set-ssf-er").value)||0));
-    state.settings.includeFestival = document.getElementById("set-festival").checked;
-    ui.notice = "Payroll settings saved — figures recalculated.";
-    render();
-  }
+ var out=document.getElementById("lv-days"),d=leaveDays();
+ var s=document.getElementById("lv-start"),e=document.getElementById("lv-end");
+ if(out)out.textContent=d+" day"+(d===1?"":"s")
+  +(s&&e&&s.value&&e.value?" · "+adToBs(s.value).label+" → "+adToBs(e.value).label:"")}
+function val(id){var el=document.getElementById(id);return el?el.value.trim():""}
+function formErr(msg){var e=document.getElementById("form-err");if(e){e.textContent=msg;e.hidden=false}}
+document.addEventListener("submit",function(ev){
+ ev.preventDefault();var fid=ev.target.id;
+ if(fid==="emp-form"){
+  var name=val("emp-name"),role=val("emp-role"),err=document.getElementById("emp-err");
+  if(!name||!role){err.textContent="Name and role are required.";err.hidden=false;return}
+  var data={name:name,role:role,department:val("emp-dept")||"Operations",
+   branch:val("emp-branch")||D().branches[0],status:val("emp-status")||"Active",
+   basic:Math.max(0,Math.round(Number(val("emp-basic"))||0)),
+   allowances:Math.max(0,Math.round(Number(val("emp-allow"))||0)),
+   scheme:val("emp-scheme"),citPercent:Math.min(50,Math.max(0,Number(val("emp-cit"))||0)),
+   joinDate:val("emp-join"),contractEnd:val("emp-contract"),pan:val("emp-pan"),
+   phone:val("emp-phone"),email:val("emp-email")};
+  var editId=Number(ev.target.getAttribute("data-id"));
+  if(editId){var e=empById(editId);Object.keys(data).forEach(function(k){e[k]=data[k]});
+   ui.notice=name+" updated — payroll recalculated."}
+  else{data.id=D().nextIds.emp++;data.homeBalance=18;data.sickBalance=12;data.isDemo=false;
+   D().employees.push(data);ui.notice=name+" added."}
+  ui.sheet=null;save();render()}
+ else if(fid==="leave-form"){
+  var empId=Number(val("lv-emp")),start=val("lv-start"),end=val("lv-end");
+  var lerr=document.getElementById("lv-err");
+  if(!empId){lerr.textContent="Add an employee first.";lerr.hidden=false;return}
+  if(!start||!end||end<start){lerr.textContent="End date is before start date.";lerr.hidden=false;return}
+  var days=leaveDays();
+  D().leaves.unshift({id:D().nextIds.leave++,employeeId:empId,type:val("lv-type"),
+   startDate:start,endDate:end,days:days,reason:val("lv-reason"),status:"pending"});
+  var emp=empById(empId);ui.sheet=null;ui.tab="leave";save();
+  ui.notice="Leave applied for "+(emp?emp.name:"employee")+" — "+days+" day"+(days===1?"":"s")+", waiting for approval.";
+  render();window.scrollTo(0,0)}
+ else if(fid==="settings-form"){
+  var slabsRaw=val("set-slabs"),slabs=[],bad=false;
+  slabsRaw.split(",").forEach(function(part){
+   var bits=part.split(":");if(bits.length!==2){bad=true;return}
+   var w=Number(bits[0].trim()),r=Number(bits[1].trim());
+   if(isNaN(w)||isNaN(r)||w<0||r<0||r>100)bad=true;else slabs.push([w,r])});
+  var serr=document.getElementById("set-err");
+  if(bad||!slabs.length){serr.textContent="Tax slabs must look like: 1000000:1, 500000:10, 0:29 (width:rate%).";serr.hidden=false;return}
+  D().settings.companyName=val("set-company")||D().settings.companyName;
+  D().settings.companyPan=val("set-pan");
+  D().settings.ssfEmployeePct=Math.min(50,Math.max(0,Number(val("set-ssf-emp"))||0));
+  D().settings.ssfEmployerPct=Math.min(50,Math.max(0,Number(val("set-ssf-er"))||0));
+  D().settings.taxSlabs=slabs;
+  D().settings.includeFestival=document.getElementById("set-festival").checked;
+  save();ui.notice="Payroll settings saved — figures recalculated.";render()}
+ else if(fid==="company-form"){
+  if(!can("settings")){ui.notice="Only Admin can change company settings in this role preview.";render();return}
+  D().settings.companyName=val("co-name")||D().settings.companyName;
+  D().settings.companyPan=val("co-pan");
+  var branches=val("co-branches").split(",").map(function(b){return b.trim()}).filter(Boolean);
+  if(branches.length){D().branches=branches;
+   D().employees.forEach(function(e){if(branches.indexOf(e.branch)<0)e.branch=branches[0]});
+   if(ui.branch!=="All"&&branches.indexOf(ui.branch)<0)ui.branch="All"}
+  save();ui.notice="Company settings saved.";render()}
+ else if(fid==="holiday-form"){
+  var hname=val("hol-name"),hdate=val("hol-date"),herr=document.getElementById("hol-err");
+  if(!hname||!hdate){herr.textContent="Holiday name and date are required.";herr.hidden=false;return}
+  D().holidays.push({id:D().nextIds.hol++,name:hname,date:hdate});save();
+  ui.notice="Holiday added: "+hname+" ("+adToBs(hdate).label+").";render()}
+ else if(fid==="candidate-form"){
+  if(!val("cand-name")||!val("cand-role")){formErr("Candidate name and role are required.");return}
+  D().candidates.unshift({id:D().nextIds.cand++,name:val("cand-name"),role:val("cand-role"),
+   stage:"Applied",source:val("cand-source")||"Direct",applied:today()});
+  ui.sheet=null;save();ui.notice="Candidate added to pipeline.";render()}
+ else if(fid==="review-form"){
+  if(!Number(val("rev-emp"))){formErr("Add an employee first.");return}
+  D().reviews.push({id:D().nextIds.review++,employeeId:Number(val("rev-emp")),
+   period:val("rev-period")||("FY "+fiscalYear(today()).split(" ")[0]),
+   rating:Number(val("rev-rating"))||3,note:val("rev-note")});
+  ui.sheet=null;save();ui.notice="Review saved.";render()}
+ else if(fid==="expense-form"){
+  var amt=Math.round(Number(val("exp-amount"))||0);
+  if(!Number(val("exp-emp"))){formErr("Add an employee first.");return}
+  if(amt<=0){formErr("Enter an amount above रू 0.");return}
+  D().expenses.push({id:D().nextIds.exp++,employeeId:Number(val("exp-emp")),category:val("exp-cat"),
+   amount:amt,note:val("exp-note"),date:today(),status:"pending"});
+  ui.sheet=null;save();ui.notice="Expense submitted for approval ("+npr(amt)+").";render()}
+ else if(fid==="asset-form"){
+  if(!val("asset-name")){formErr("Asset name is required.");return}
+  var assignTo=Number(val("asset-emp"))||null;
+  D().assets.push({id:D().nextIds.asset++,name:val("asset-name"),
+   tag:val("asset-tag")||("TV-"+D().nextIds.asset),assignedTo:assignTo,
+   status:assignTo?"Assigned":"Available"});
+  ui.sheet=null;save();ui.notice="Asset added.";render()}
+ else if(fid==="assign-form"){
+  var a=D().assets.filter(function(x){return x.id===(ui.sheet&&ui.sheet.id)})[0];
+  if(a){a.assignedTo=Number(val("assign-emp"))||null;a.status=a.assignedTo?"Assigned":"Available";
+   var e2=empById(a.assignedTo);ui.notice=a.name+" assigned to "+(e2?e2.name:"—")+"."}
+  ui.sheet=null;save();render()}
+ else if(fid==="document-form"){
+  if(!val("doc-name")){formErr("Document name is required.");return}
+  D().documents.push({id:D().nextIds.doc++,name:val("doc-name"),type:val("doc-type"),
+   owner:val("doc-owner")||"Company",expiry:val("doc-expiry")});
+  ui.sheet=null;save();ui.notice="Document added to register.";render()}
+ else if(fid==="chat-form"){
+  var q=val("chat-input");if(!q)return;
+  ui.chat.push({who:"me",text:q});ui.chat.push({who:"bot",text:assistantAnswer(q)});render();
+  var inp=document.getElementById("chat-input");if(inp)inp.focus()}
 });
-document.addEventListener("keydown", function(ev){
-  if(ev.key==="Escape" && ui.sheet){ ui.sheet = null; render(); }
-});
-
+document.addEventListener("keydown",function(ev){
+ if(ev.key==="Escape"){if(ui.sheet){ui.sheet=null;render()}
+  else if(ui.sideOpen){ui.sideOpen=false;render()}
+  else if(ui.showNotifs){ui.showNotifs=false;render()}}});
+save();
 render();
 </script>
-</body>
-</html>
+</body></html>
